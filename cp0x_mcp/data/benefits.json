@@ -375,11 +375,11 @@
    "category": "perps",
    "cp0x": [
     {
-     "kind": "points_boost",
+     "kind": "fee_rebate",
      "value": 10,
      "unit": "%",
-     "applies_to": "weekly_points_on_Robinhood_Chain",
-     "quote": "Signing up with the cp0x code CP0XCOOL gives you a 10% boost on your weekly points on Lighter on Robinhood Chain.",
+     "applies_to": "paid_trading_fees_rebated_each_monday",
+     "quote": "Lighter is a perpetuals exchange on Ethereum where standard accounts trade with zero fees, and Premium accounts get a 10% fee discount through the cp0x code.",
      "source_url": "https://cp0x.com/deals/lighter"
     }
    ],
@@ -402,12 +402,32 @@
     "#### Standard Account (Default)",
     "* Fees: 0 maker / 0 taker on regular perpetual and spot orders; 1 bp on TWAP/advanced orders and RFQ"
    ],
-   "checked_at": "2026-11-14",
+   "checked_at": "2026-11-28",
    "fees_note": "Standard account, regular perpetual and spot orders; other account types differ.",
    "conditions": [
     {
      "text": "Lighter only accepts a referral code at sign-up and doesn't let you add it later, so open the cp0x link before you create your account.",
      "source_url": "https://cp0x.com/deals/lighter"
+    },
+    {
+     "text": "Only referrals made on or after July 28, 2026 qualify for the program, or older referred users on a Standard account type.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Kickbacks & rebates for both referrers and referees are paid out weekly as L2 Transfers, in LIT tokens",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "There is a $1 minimum for payouts.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Liquidation fees do not count towards kickbacks or discounts.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Trades executed through the partner attribution program, with non-zero integrator fees, are not considered for kickbacks and rebates.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
     }
    ]
   },
@@ -569,18 +589,10 @@
    "cp0x": [
     {
      "kind": "points_boost",
-     "value": 15,
+     "value": 8,
      "unit": "%",
-     "applies_to": "earned_XP_credited_directly",
-     "quote": "15% bonus to earned XP, credited directly to their account",
-     "source_url": "https://cp0x.com/deals/paradex"
-    },
-    {
-     "kind": "token_bonus",
-     "value": 25,
-     "unit": "%",
-     "applies_to": "cp0x_affiliate_TAP_points_token_allocation_after_TGE",
-     "quote": "25% TAP points (part of the 1% token supply allocated to affiliates)",
+     "applies_to": "trading_activity_XP_5_percent_standard_plus_3_percent_shared_by_cp0x",
+     "quote": "+8% XP bonus on your trading activity (5% standard + 3% shared by cp0x).",
      "source_url": "https://cp0x.com/deals/paradex"
     }
    ],
@@ -604,7 +616,7 @@
     "| Maker Fee | Taker Fee |",
     "| 0%        | 0%        |"
    ],
-   "checked_at": "2026-11-14",
+   "checked_at": "2026-11-28",
    "fees_note": "Retail rate on all products."
   },
   "curvance": {
