@@ -1,6 +1,6 @@
 {
   "name": "cp0x",
-  "tagline": "cp0x is a community of crypto enthusiasts, developers, and builders united by shared values: permissionless access, open-source development, and putting users first.",
+  "tagline": "cp0x is a DeFi-native crypto community built on four values: permissionless access for everyone, everywhere; open source over closed systems; user safety over yield; long-term thinking. It started in 2016 as a research group and grew into a community, infrastructure and education hub: we negotiate terms with DeFi projects that go beyond their public programs, run trading competitions, operate validators and governance delegations, curate risk, and build open-source permissionless frontends for DeFi protocols.",
   "values": [
     "Permissionless by design: financial tools should be accessible to everyone, everywhere, without gatekeepers",
     "Open source over closed systems: transparency builds trust, secrecy breeds risk",
@@ -40,6 +40,17 @@
       "url": "https://rwa.cp0x.com",
       "what": "Explore tokenized assets, compare issuers, and discover DeFi yield opportunities",
       "repo": "https://github.com/cp0x-org/rwa-explorer-dashboard"
+    },
+    {
+      "name": "cp0x Swap",
+      "url": "https://swap.cp0x.com",
+      "what": "Permissionless swap and bridge interface built on Any Wallet Kit",
+      "repo": "https://github.com/cp0x-org/pi-swap-interface"
+    },
+    {
+      "name": "cp0x learn",
+      "url": "https://learn.cp0x.com",
+      "what": "Structured blockchain education: articles, a knowledge map and interactive emulators"
     },
     {
       "name": "Annual report 2025",
@@ -167,5 +178,5 @@
     "product_url": "https://defidna.io",
     "repo": "https://github.com/cp0x-org/defi-dna"
   },
-  "as_of": "Figures from the cp0x 2025 annual report; sites and channels checked on 2026-10-24"
+  "as_of": "Figures from the cp0x 2025 annual report; sites and channels checked on 2026-11-27"
 }
