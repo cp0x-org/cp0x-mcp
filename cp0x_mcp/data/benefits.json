@@ -158,7 +158,7 @@
     " | Tier |  | 14d Volume Threshold |  | Taker Fee (bps) |  | Maker Fee (bps) | ",
     " | Tier 1 |  | $0 |  | 3.00 |  | 1.00 | "
    ],
-   "checked_at": "2026-11-14",
+   "checked_at": "2026-12-08",
    "fees_note": "Lowest-tier perpetual taker rate.",
    "conditions": [
     {
