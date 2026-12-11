@@ -40,10 +40,10 @@
    "cp0x": [
     {
      "kind": "fee_rebate",
-     "value": 47,
+     "value": 37,
      "unit": "%",
-     "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code_for_accounts_registered_2026_12_08_to_2027_01_07",
-     "quote": "New users who sign up via cp0x by January 7 get 47% of their fees back daily instead of the standard 10%.",
+     "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code",
+     "quote": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
      "source_url": "https://cp0x.com/deals/qfex"
     }
    ],
@@ -70,7 +70,7 @@
    "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
    "conditions": [
     {
-     "text": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
+     "text": "New users who sign up via cp0x by January 7 get 47% of their fees back daily instead of the standard 10%.",
      "source_url": "https://cp0x.com/deals/qfex"
     },
     {
@@ -954,6 +954,10 @@
    "checked_at": "2026-12-11",
    "fees_note": "VIP 0 perpetual and futures taker rate; spot is 10 bps and rates can vary by region.",
    "conditions": [
+    {
+     "text": "The sign-up page for the cp0x link offers a $20 bonus for creating an account and passing identity verification.",
+     "source_url": "https://cp0x.com/deals/bybit"
+    },
     {
      "text": "Zero-fee trading pairs for Spot, Derivatives, and Options are excluded.",
      "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ"
