@@ -70,7 +70,7 @@
    "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
    "conditions": [
     {
-     "text": "New users who sign up via cp0x by January 7 get 47% of their fees back daily instead of the standard 10%.",
+     "text": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
      "source_url": "https://cp0x.com/deals/qfex"
     },
     {
