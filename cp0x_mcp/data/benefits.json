@@ -32,7 +32,7 @@
     "| Tier | Minimum 14-day volume | Perps Maker / Taker | Spot Maker / Taker |",
     "| Base | \\$0 | 0.02% / 0.05% | 0.02% / 0.06% |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Base-tier perpetual futures taker rate before referral discounts."
   },
   "qfex": {
@@ -125,7 +125,7 @@
     "| Tier | 30D volume ≥ | Maker | Taker |",
     "| 0 | \\$0 | 0.015% | 0.045% |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Base-tier taker rate for crypto perpetuals; RWA perpetuals (equities, commodities, indices) start at 2.25 bps taker and 0 maker, and spot Stock Token trading carries no Arcus fee.",
    "conditions": [
     {
@@ -277,7 +277,7 @@
     "## Trading Fees",
     "There are no trading fees on Omni."
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "No trading fees on Omni; spreads and other costs are separate."
   },
   "preddy": {
@@ -349,7 +349,7 @@
     "| 30-Day Volume ≥ | Taker | Maker |",
     "| \\$0 | 0.0500% | 0.0200% |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Entry-tier taker rate for new accounts; builder fees are separate."
   },
   "hyperliquid": {
@@ -505,7 +505,7 @@
     "|  Tier  | Staked BP | Assets Held | Spot Volume (30d) | Futures Volume (30d) | Spot Maker | Spot Taker | Futures Maker | Futures Taker |",
     "| Tier 1 |     0     |      —      |         $0        |          $0          |    0.08%   |    0.10%   |     0.02%     |     0.05%     |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Lowest-tier perpetual futures taker rate; the spot taker rate is 10 bps."
   },
   "nansen": {
@@ -543,7 +543,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "vooi": {
    "category": "perps",
@@ -580,7 +580,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "tramplin": {
    "category": "staking",
@@ -609,7 +609,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "paradex": {
    "category": "perps",
@@ -643,7 +643,7 @@
     "| Maker Fee | Taker Fee |",
     "| 0%        | 0%        |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Retail rate on all products."
   },
   "curvance": {
@@ -755,7 +755,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "ethena": {
    "category": "staking",
@@ -774,7 +774,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "infinex": {
    "category": "wallet",
@@ -793,7 +793,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "fluence": {
    "category": "depin",
@@ -846,7 +846,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "graph": {
    "category": "staking",
@@ -865,7 +865,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "lido": {
    "category": "staking",
@@ -884,7 +884,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "tally_arb": {
    "category": "governance",
@@ -903,7 +903,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "tally_op": {
    "category": "governance",
@@ -922,7 +922,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   },
   "bybit": {
    "category": "exchange",
@@ -972,7 +972,7 @@
     " |  Taker Fee Rate  |  |  Maker Fee Rate  |  |  Taker Fee Rate  |  |  Maker Fee Rate  |  |  Taker Fee Rate  |  |  Maker Fee Rate  | ",
     " |  VIP 0  |  |  0.1000%  |  |  0.1000%  |  |  0.0550%  |  |  0.0200%  |  |  0.0300%  |  |  0.0200%  | "
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "VIP 0 perpetual and futures taker rate; spot is 10 bps and rates can vary by region.",
    "conditions": [
     {
@@ -1002,7 +1002,7 @@
    },
    "taker_fee_bps": null,
    "fees_source_url": null,
-   "checked_at": "2026-12-11"
+   "checked_at": "2026-12-12"
   }
  }
 }
