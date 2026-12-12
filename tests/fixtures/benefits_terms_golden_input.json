@@ -1,0 +1,987 @@
+{
+ "version": 1,
+ "venues": {
+  "ondo_perps": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_discount",
+     "value": 5,
+     "unit": "%",
+     "applies_to": "trading_fees",
+     "quote": "Sign up for Ondo Perps with the cp0x code JL59WM to get 5% off your trading fees on perpetual futures for US stocks, indices and commodities.",
+     "source_url": "https://cp0x.com/deals/ondo_perps"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_discount",
+      "value": 5,
+      "unit": "%",
+      "applies_to": "trading_fees_during_referral_program",
+      "quote": "they receive a 5% fee discount for the duration of the program.",
+      "source_url": "https://ondoperps.xyz/blog/multiple-ways-to-earn"
+     }
+    ]
+   },
+   "taker_fee_bps": 5,
+   "fees_source_url": "https://docs.ondoperps.xyz/fees",
+   "fees_quote": [
+    "| Tier | Minimum 14-day volume | Perps Maker / Taker | Spot Maker / Taker |",
+    "| Base | \\$0 | 0.02% / 0.05% | 0.02% / 0.06% |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Base-tier perpetual futures taker rate before referral discounts."
+  },
+  "qfex": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_rebate",
+     "value": 37,
+     "unit": "%",
+     "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code",
+     "quote": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
+     "source_url": "https://cp0x.com/deals/qfex"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_rebate",
+      "value": 10,
+      "unit": "%",
+      "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code_refunded_daily",
+      "quote": "The person you refer receives a 10% fee discount, processed as a refund at or around 00:10 UTC.",
+      "source_url": "https://docs.qfex.com/qfex/referral"
+     }
+    ]
+   },
+   "taker_fee_bps": 5,
+   "fees_source_url": "https://docs.qfex.com/qfex/fees",
+   "fees_quote": [
+    "| Taker fees (%) / Tier | Effective volume | Commodities | Indices | Single stocks |",
+    "| Tier 5 | \\<2m\\$ | 0.05% | 0.05% | 0.10% |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
+   "conditions": [
+    {
+     "text": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
+     "source_url": "https://cp0x.com/deals/qfex"
+    },
+    {
+     "text": "Fees from a trade side attributed to a builder code generate no referral or affiliate commission at any level, no standard 10% trader rebate, and no additional affiliate-funded rebate.",
+     "source_url": "https://docs.qfex.com/qfex/referral"
+    }
+   ]
+  },
+  "arcus": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_discount",
+     "value": 5,
+     "unit": "%",
+     "applies_to": "positive_perp_trading_fees",
+     "quote": "Sign up for Arcus through the cp0x referral link to get the standard 5% discount on perpetual trading fees",
+     "source_url": "https://cp0x.com/deals/arcus"
+    },
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "perpetuals_access_through_an_automatically_assigned_invite_code",
+     "quote": "access to perpetuals trading through an automatically assigned invite code, subject to availability",
+     "source_url": "https://cp0x.com/deals/arcus"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_discount",
+      "value": 5,
+      "unit": "%",
+      "applies_to": "positive_maker_and_taker_fees_under_any_referral_code",
+      "quote": "If your address is registered under a referral code, you get a 5% discount on positive maker and taker fees",
+      "source_url": "https://docs.arcus.xyz/concepts/perpetuals/fees"
+     }
+    ]
+   },
+   "taker_fee_bps": 4.5,
+   "fees_source_url": "https://help.arcus.xyz/faq/arcus-perps-faq/fees/what-are-the-perp-fee-tiers",
+   "fees_quote": [
+    "| Tier | 30D volume ≥ | Maker | Taker |",
+    "| 0 | \\$0 | 0.015% | 0.045% |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Base-tier taker rate for crypto perpetuals; RWA perpetuals (equities, commodities, indices) start at 2.25 bps taker and 0 maker, and spot Stock Token trading carries no Arcus fee.",
+   "conditions": [
+    {
+     "text": "Zero fees and maker rebates are not affected.",
+     "source_url": "https://docs.arcus.xyz/concepts/perpetuals/fees"
+    },
+    {
+     "text": "No separate invite code is needed while automatic distribution is enabled and codes are available.",
+     "source_url": "https://cp0x.com/deals/arcus"
+    }
+   ]
+  },
+  "risex": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 20,
+     "unit": "%",
+     "applies_to": "points_credited_directly",
+     "quote": "Sign up for RISEx through the cp0x link rise.trade/invite/cp0xbest to get a 20% boost on the points you earn, credited straight to your account.",
+     "source_url": "https://cp0x.com/deals/risex"
+    }
+   ],
+   "original": {
+    "status": "none",
+    "items": [
+     {
+      "kind": "other",
+      "value": null,
+      "unit": null,
+      "applies_to": "standard_referral_no_stated_invitee_bonus",
+      "quote": "Referral points share: 10% of the points your referrals earn, added to your balance in the weekly points distribution.",
+      "source_url": "https://docs.risechain.com/docs/risex/rewards/Referrals-Affiliates-Program"
+     }
+    ]
+   },
+   "taker_fee_bps": 3,
+   "fees_source_url": "https://docs.risechain.com/docs/risex/trading/fees",
+   "fees_quote": [
+    " | Tier |  | 14d Volume Threshold |  | Taker Fee (bps) |  | Maker Fee (bps) | ",
+    " | Tier 1 |  | $0 |  | 3.00 |  | 1.00 | "
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Lowest-tier perpetual taker rate.",
+   "conditions": [
+    {
+     "text": "The referral is fixed when you accept the invite and can't be switched later, so use the cp0x link with the wallet you plan to trade from.",
+     "source_url": "https://cp0x.com/deals/risex"
+    }
+   ]
+  },
+  "extended": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_discount",
+     "value": 10,
+     "unit": "%",
+     "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
+     "quote": "Sign up for Extended with the cp0x code CP0X to get a 10% discount on trading fees for your first $25 million in volume or 30 days, whichever comes first.",
+     "source_url": "https://cp0x.com/deals/extended"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_discount",
+      "value": 10,
+      "unit": "%",
+      "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
+      "quote": "Invited users receive a 10% discount on trading fees for their first $25M in trading volume or 30 days from signup, whichever comes first.",
+      "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates"
+     }
+    ]
+   },
+   "taker_fee_bps": 3.5,
+   "fees_source_url": "https://docs.extended.exchange/extended-resources/trading/trading-fees-and-rebates",
+   "fees_quote": [
+    "| Tier | 30-day volume | Crypto perps taker | RWA perps taker | Spot taker | Maker (all markets) |",
+    "| 1    | Under $5M     | 0.0350%            | 0.0150%         | 0.0550%    | 0.0000%             |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Tier 1 (<$5M 30-day volume, no XTEN stake) crypto perpetuals taker rate; RWA perpetuals start at 1.5 bps and spot at 5.5 bps.",
+   "conditions": [
+    {
+     "text": "If you joined through a referral link before TGE and your total trading volume is below $25M at TGE, your discount restarts at TGE: a fresh 30 days, with your volume toward the $25M counted from zero.",
+     "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates"
+    }
+   ]
+  },
+  "variational_omni": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 18,
+     "unit": "%",
+     "applies_to": "points",
+     "quote": "Sign up for Variational Omni with the cp0x code OMNICP0X to get an 18% boost on the points you earn and Silver tier for 90 days, which normally takes $5 million in monthly volume.",
+     "source_url": "https://cp0x.com/deals/variational_omni"
+    },
+    {
+     "kind": "tier_upgrade",
+     "value": null,
+     "unit": null,
+     "applies_to": "silver_tier_first_90_days",
+     "quote": "Silver tier for 90 days, which normally needs $5 million in monthly volume and adds a further 1% points boost",
+     "source_url": "https://cp0x.com/deals/variational_omni"
+    },
+    {
+     "kind": "token_bonus",
+     "value": null,
+     "unit": "tokens",
+     "applies_to": "share_of_cp0x_affiliate_tokens",
+     "quote": "On top of that, cp0x shares part of the tokens it receives as an affiliate with users who joined through its link, and only they can take part in cp0x trading races on Variational.",
+     "source_url": "https://cp0x.com/deals/variational_omni"
+    },
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x_trading_race_access",
+     "quote": "access to cp0x trading races.",
+     "source_url": "https://cp0x.com/deals/variational_omni"
+    }
+   ],
+   "original": {
+    "status": "none",
+    "items": [
+     {
+      "kind": "other",
+      "value": null,
+      "unit": null,
+      "applies_to": "standard_referral_no_stated_invitee_bonus",
+      "quote": "On Omni, users that refer other traders earn rewards in USDC based on the activity of their referrals.",
+      "source_url": "https://docs.variational.io/omni/rewards/referrals"
+     }
+    ]
+   },
+   "taker_fee_bps": 0,
+   "fees_source_url": "https://docs.variational.io/omni/trading/fees",
+   "fees_quote": [
+    "## Trading Fees",
+    "There are no trading fees on Omni."
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "No trading fees on Omni; spreads and other costs are separate."
+  },
+  "preddy": {
+   "category": "prediction",
+   "cp0x": [
+    {
+     "kind": "fee_rebate",
+     "value": 20,
+     "unit": "%",
+     "applies_to": "Preddy_fees_rebated_every_30_days_over_5_USD",
+     "quote": "Signing up through the cp0x link returns 20% of the fees you pay to Preddy.",
+     "source_url": "https://cp0x.com/deals/preddy"
+    },
+    {
+     "kind": "token_bonus",
+     "value": null,
+     "unit": "tokens",
+     "applies_to": "share_of_the_50_percent_of_Preddy_builder_drop_promised_to_all_Preddy_users",
+     "quote": "The team has said it will give 50% of its Polymarket builder drop to Preddy users, and any drop Polymarket itself makes goes straight to the users' wallets.",
+     "source_url": "https://cp0x.com/deals/preddy"
+    }
+   ],
+   "original": {
+    "status": "not_found",
+    "searched": [
+     "https://preddy.trade/affiliate",
+     "https://preddy.trade/",
+     "https://preddy.trade/referrals"
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11",
+   "conditions": [
+    {
+     "text": "Rebates are paid every 30 days once they exceed $5; smaller amounts carry over and don't expire.",
+     "source_url": "https://cp0x.com/deals/preddy"
+    }
+   ]
+  },
+  "polymarket_perps": {
+   "category": "prediction",
+   "cp0x": [
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "standard_terms_no_referee_bonus",
+     "quote": "Polymarket doesn't pay a bonus to invited traders, so you trade on standard terms, and your account is linked to cp0x from the first trade.",
+     "source_url": "https://cp0x.com/deals/polymarket_perps"
+    }
+   ],
+   "original": {
+    "status": "none",
+    "items": [
+     {
+      "kind": "other",
+      "value": null,
+      "unit": null,
+      "applies_to": "invited_Perps_trader",
+      "quote": "No separate bonus is paid to the trader you invite",
+      "source_url": "https://docs.polymarket.com/perps/referral-program"
+     }
+    ]
+   },
+   "taker_fee_bps": 5,
+   "fees_source_url": "https://docs.polymarket.com/perps/learn-about-trading/fees",
+   "fees_quote": [
+    "| 30-Day Volume ≥ | Taker | Maker |",
+    "| \\$0 | 0.0500% | 0.0200% |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Entry-tier taker rate for new accounts; builder fees are separate."
+  },
+  "hyperliquid": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_discount",
+     "value": 4,
+     "unit": "%",
+     "applies_to": "trading_fees_first_25M_USD_volume",
+     "quote": "The code CP0X gives 4% off your fees for your first $25 million in volume.",
+     "source_url": "https://cp0x.com/deals/hyperliquid"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_discount",
+      "value": 4,
+      "unit": "%",
+      "applies_to": "trading_fees_first_25M_USD_volume",
+      "quote": "Using a referral code will give you a 4% discount on your fees for your first $25M in volume.",
+      "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals"
+     }
+    ]
+   },
+   "taker_fee_bps": 4.5,
+   "fees_source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+   "fees_quote": [
+    "| Tier | 14d weighted volume ($) | Taker     | Maker  | Taker   | Maker   | Taker    | Maker   | Taker   | Maker   | Taker   | Maker   | Taker   | Maker   | Taker   | Maker   |",
+    "| 0    |                         | 0.045%    | 0.015% | 0.0270% | 0.0090% | 0.0315%  | 0.0105% | 0.0360% | 0.0120% | 0.0383% | 0.0128% | 0.0405% | 0.0135% | 0.0428% | 0.0143% |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Base-tier perpetual taker rate before referral or staking discounts.",
+   "conditions": [
+    {
+     "text": "The discount doesn't apply to vaults and sub-accounts.",
+     "source_url": "https://cp0x.com/deals/hyperliquid"
+    }
+   ]
+  },
+  "lighter": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_rebate",
+     "value": 10,
+     "unit": "%",
+     "applies_to": "paid_trading_fees_rebated_each_monday",
+     "quote": "Lighter is a perpetuals exchange on Ethereum where standard accounts trade with zero fees, and Premium accounts get a 10% fee discount through the cp0x code.",
+     "source_url": "https://cp0x.com/deals/lighter"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_rebate",
+      "value": 10,
+      "unit": "%",
+      "applies_to": "paid_trading_fees_rebated_each_monday",
+      "quote": "a 10% discount on fees you pay, rebated every Monday.",
+      "source_url": "https://docs.lighter.xyz/programs/referral-program"
+     }
+    ]
+   },
+   "taker_fee_bps": 0,
+   "fees_source_url": "https://docs.lighter.xyz/trading/trading-fees",
+   "fees_quote": [
+    "#### Standard Account (Default)",
+    "* Fees: 0 maker / 0 taker on regular perpetual and spot orders; 1 bp on TWAP/advanced orders and RFQ"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Standard account, regular perpetual and spot orders; other account types differ.",
+   "conditions": [
+    {
+     "text": "Lighter only accepts a referral code at sign-up and doesn't let you add it later, so open the cp0x link before you create your account.",
+     "source_url": "https://cp0x.com/deals/lighter"
+    },
+    {
+     "text": "Only referrals made on or after July 28, 2026 qualify for the program, or older referred users on a Standard account type.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Kickbacks & rebates for both referrers and referees are paid out weekly as L2 Transfers, in LIT tokens",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "There is a $1 minimum for payouts.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Liquidation fees do not count towards kickbacks or discounts.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Trades executed through the [partner attribution](https://docs.lighter.xyz/programs/partner-attribution.md) program, with non-zero integrator fees, are not considered for kickbacks and rebates.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    },
+    {
+     "text": "Referee discounts stop once the referee’s cumulative trading volume since the program started passes $100M, and the referrer’s kickbacks on that referee stop once it passes $1B.",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program"
+    }
+   ]
+  },
+  "backpack": {
+   "category": "exchange",
+   "cp0x": [
+    {
+     "kind": "fee_rebate",
+     "value": 20,
+     "unit": "%",
+     "applies_to": "trading_fees_weekly_automatic_rebate_excluding_stock_perpetuals",
+     "quote": "Signing up through the cp0x link gives you 20% of your trading fees back, credited automatically every week (stock perpetuals excluded for now)",
+     "source_url": "https://cp0x.com/deals/backpack"
+    },
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x_trading_races_when_running",
+     "quote": "Users who joined through cp0x can also take part in cp0x trading races when they run.",
+     "source_url": "https://cp0x.com/deals/backpack"
+    }
+   ],
+   "original": {
+    "status": "none",
+    "items": [
+     {
+      "kind": "other",
+      "value": null,
+      "unit": null,
+      "applies_to": "standard_referral_no_stated_invitee_bonus",
+      "quote": "Your referrer will begin receiving rebates, and you’ll gain access to all of Backpack Exchange’s features.",
+      "source_url": "https://support.backpack.exchange/exchange/programs/referrals"
+     }
+    ]
+   },
+   "taker_fee_bps": 5,
+   "fees_source_url": "https://support.backpack.exchange/exchange/trading/trading-fees",
+   "fees_quote": [
+    "|  Tier  | Staked BP | Assets Held | Spot Volume (30d) | Futures Volume (30d) | Spot Maker | Spot Taker | Futures Maker | Futures Taker |",
+    "| Tier 1 |     0     |      —      |         $0        |          $0          |    0.08%   |    0.10%   |     0.02%     |     0.05%     |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Lowest-tier perpetual futures taker rate; the spot taker rate is 10 bps."
+  },
+  "nansen": {
+   "category": "analytics",
+   "cp0x": [
+    {
+     "kind": "fee_discount",
+     "value": 10,
+     "unit": "%",
+     "applies_to": "Nansen_Pro_subscription_and_API_credits",
+     "quote": "Creating an account through the cp0x link gives you 10% off a Nansen Pro subscription, 10% off trading fees on every trade in Nansen, 10% off API credits.",
+     "source_url": "https://cp0x.com/deals/nansen"
+    },
+    {
+     "kind": "other",
+     "value": 10,
+     "unit": "%",
+     "applies_to": "trading_fees_on_every_trade_in_Nansen",
+     "quote": "Creating an account through the cp0x link gives you 10% off a Nansen Pro subscription, 10% off trading fees on every trade in Nansen, 10% off API credits.",
+     "source_url": "https://cp0x.com/deals/nansen"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_discount",
+      "value": 10,
+      "unit": "%",
+      "applies_to": "paid_plans_and_API_purchases",
+      "quote": "Anyone who signs up through your link gets 10% off any paid plan and API purchases.",
+      "source_url": "https://release.nansen.ai/help/articles/5160771-affiliate-program"
+     }
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "vooi": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "fee_rebate",
+     "value": 40,
+     "unit": "%",
+     "applies_to": "VOOI_fees_rebated_to_wallet",
+     "quote": "Signing up with the code cp0xcool gives you 40% of your VOOI fees back, paid to your wallet",
+     "source_url": "https://cp0x.com/deals/vooi"
+    },
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x_referral_bonuses_on_Extended_and_Lighter_Robinhood_Chain_through_VOOI",
+     "quote": "cp0x referral bonuses on Extended and Lighter on Robinhood Chain when you trade there through VOOI.",
+     "source_url": "https://cp0x.com/deals/vooi"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "fee_rebate",
+      "value": 10,
+      "unit": "%",
+      "applies_to": "VOOI_Ultra_app_fees_only",
+      "quote": "Your referrals get 10%\nof the VOOI fees they pay",
+      "source_url": "https://ultra.vooi.io/referral"
+     }
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "tramplin": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 2,
+     "unit": "x",
+     "applies_to": "Tramplin_Points_on_first_stake",
+     "quote": "x2 Tramplin Points on your first stake",
+     "source_url": "https://cp0x.com/deals/tramplin"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "points_boost",
+      "value": 2,
+      "unit": "x",
+      "applies_to": "effective_stake_on_first_deposit",
+      "quote": "The invited staker receives Boost Points that grant a 2x multiplier on their effective stake for their first deposit.",
+      "source_url": "https://blog.tramplin.io/introducing-tramplins-referral-program/"
+     }
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "paradex": {
+   "category": "perps",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 8,
+     "unit": "%",
+     "applies_to": "trading_activity_XP_5_percent_standard_plus_3_percent_shared_by_cp0x",
+     "quote": "+8% XP bonus on your trading activity (5% standard + 3% shared by cp0x).",
+     "source_url": "https://cp0x.com/deals/paradex"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "points_boost",
+      "value": 5,
+      "unit": "%",
+      "applies_to": "trading_activity_XP",
+      "quote": "Referees get 5% XP bonus on their trading activity",
+      "source_url": "https://docs.paradex.trade/docs/xp-referrals/affiliate-referrals"
+     }
+    ]
+   },
+   "taker_fee_bps": 0,
+   "fees_source_url": "https://docs.paradex.trade/trading/trading-fees",
+   "fees_quote": [
+    "* Retail Takers and Makers have 0% fees on all products: Perps, Spot and Options",
+    "| Maker Fee | Taker Fee |",
+    "| 0%        | 0%        |"
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "Retail rate on all products."
+  },
+  "curvance": {
+   "category": "lending",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 20,
+     "unit": "%",
+     "applies_to": "Bytes_automatically",
+     "quote": "Using our referral link grants a +20% bonus on Bytes",
+     "source_url": "https://cp0x.com/deals/curvance"
+    },
+    {
+     "kind": "fee_rebate",
+     "value": 20,
+     "unit": "%",
+     "applies_to": "platform_fees_manual_rebate",
+     "quote": "Additionally, 20% of the platform fees generated from the user are rebated manually",
+     "source_url": "https://cp0x.com/deals/curvance"
+    }
+   ],
+   "original": {
+    "status": "not_found",
+    "searched": [
+     "https://app.curvance.com/bytes?tab=referral",
+     "https://app.curvance.com/leaderboard/referrals",
+     "https://app.curvance.com/leaderboard/referrals?referral=web3_air",
+     "https://docs.curvance.com/app"
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "ammalgam": {
+   "category": "defi",
+   "cp0x": [
+    {
+     "kind": "token_bonus",
+     "value": 5,
+     "unit": "%",
+     "applies_to": "AMG_referral_rewards_returned_to_participants_90_or_180_day_lock",
+     "quote": "cp0x returns 5% of referral rewards in tokens to participants.",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    },
+    {
+     "kind": "other",
+     "value": 50,
+     "unit": "%",
+     "applies_to": "protocol_fee_revenue_share_90_or_180_day_lock",
+     "quote": "50% of protocol fees (origination fee on loans + 10% of all interest accrued) is distributed among participants.",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    },
+    {
+     "kind": "fee_discount",
+     "value": 50,
+     "unit": "%",
+     "applies_to": "vault_management_and_performance_fees_90_or_180_day_lock",
+     "quote": "Deal participants receive a 50% discount: effective rates are 0.5% management and 5% performance.",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    },
+    {
+     "kind": "other",
+     "value": 33,
+     "unit": "%",
+     "applies_to": "base_AMG_allocation_with_12_month_linear_vesting",
+     "quote": "TGE 20% + 12-month linear unlock (80%) + 33% bonus tokens on top of the base allocation",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    }
+   ],
+   "original": {
+    "status": "not_found",
+    "searched": [
+     "https://docs.ammalgam.xyz/docs/overview",
+     "https://app.ammalgam.xyz/",
+     "https://ammalgam.xyz/",
+     "https://www.notion.so/duelinggalois/Ammalgam-Vaults-29b3195c2bf580c98cf0d5f6e8622ffe"
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11",
+   "conditions": [
+    {
+     "text": "The LP deal is closed, but the Ammalgam app is live. Anyone can deposit into its pools through the cp0x link without approval. These are regular pool deposits with a variable yield; the LP deal terms (AMG tokens, fee share, fee discount) don't apply to them.",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    },
+    {
+     "text": "Deposit ETH or USDC for 90 or 180 days. Hard lock format: if the deposit amount decreases by any amount, all accrued rewards are forfeited.",
+     "source_url": "https://cp0x.com/deals/ammalgam"
+    }
+   ]
+  },
+  "mellow": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty (cp0x LRT Vault)",
+     "source_url": "https://cp0x.com/deals/mellow"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "ethena": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty (+30% APY ended)",
+     "source_url": "https://cp0x.com/deals/ethena"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "infinex": {
+   "category": "wallet",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty",
+     "source_url": "https://cp0x.com/deals/infinex"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "fluence": {
+   "category": "depin",
+   "cp0x": [
+    {
+     "kind": "points_boost",
+     "value": 30,
+     "unit": "%",
+     "applies_to": "Pointless_program_points",
+     "quote": "Join Fluence's Pointless program through the cp0x link to get a +30% boost on the points you earn.",
+     "source_url": "https://cp0x.com/deals/fluence"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "points_boost",
+      "value": null,
+      "unit": null,
+      "applies_to": "Pointless_points_for_verified_referrals",
+      "quote": "Referrals. Each verified referral boosts both the referrer’s and referee’s point totals.",
+      "source_url": "https://fluence.ai/blog/fluence-monthly-recap-june-2025/"
+     }
+    ],
+    "searched": [
+     "https://fluence.ai/blog/fluence-monthly-recap-june-2025/",
+     "https://fluence.ai/blog/fluence-pointless-program/",
+     "https://pointless.fluence.ai/"
+    ]
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "symbiotic": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty (cp0x LRT Vault)",
+     "source_url": "https://cp0x.com/deals/symbiotic"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "graph": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "share_of_cp0x_indexer_rewards_and_query_fees",
+     "quote": "Delegate GRT to the cp0x indexer in The Graph network to earn a share of its indexing rewards and query fees.",
+     "source_url": "https://cp0x.com/deals/graph"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "lido": {
+   "category": "staking",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty",
+     "source_url": "https://cp0x.com/deals/lido"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "tally_arb": {
+   "category": "governance",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty",
+     "source_url": "https://cp0x.com/deals/tally_arb"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "tally_op": {
+   "category": "governance",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty",
+     "source_url": "https://cp0x.com/deals/tally_op"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  },
+  "bybit": {
+   "category": "exchange",
+   "cp0x": [
+    {
+     "kind": "other",
+     "value": null,
+     "unit": null,
+     "applies_to": "the_standard_Bybit_new_user_rewards",
+     "quote": "Sign up for Bybit with the cp0x code GLKLEL to get a $20 bonus for passing identity verification and up to 250 USDT more from Bybit's referral tasks: 50 USDT for your first trade of $50 or more, then 100 USDT at $500 and another 100 USDT at $10,000 in trading volume.",
+     "source_url": "https://cp0x.com/deals/bybit"
+    }
+   ],
+   "original": {
+    "status": "found",
+    "items": [
+     {
+      "kind": "other",
+      "value": 50,
+      "unit": "USD",
+      "applies_to": "signup_from_2026_10_10_1200_UTC_first_trade_50_USDT_within_14_days",
+      "quote": "First Trade Task: When your referee completes their first trade of at least $50 within 14 days of registration, you will each receive a 50 USDT reward.",
+      "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ"
+     },
+     {
+      "kind": "other",
+      "value": 100,
+      "unit": "USD",
+      "applies_to": "signup_from_2026_10_10_1200_UTC_trade_500_USDT_within_30_days_after_first_trade",
+      "quote": "More Trade Task: When your referee reaches at least $500 in cumulative trading volume within 30 days after their First Time Trade, you will each receive a 100 USDT reward.",
+      "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ"
+     },
+     {
+      "kind": "other",
+      "value": 100,
+      "unit": "USD",
+      "applies_to": "signup_from_2026_10_10_1200_UTC_trade_10000_USDT_within_30_days_after_first_trade",
+      "quote": "Advanced Trade Task: When your referee reaches at least $10,000 in cumulative trading volume within 30 days after their First Time Trade, you will each receive a 100 USDT reward.",
+      "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ"
+     }
+    ]
+   },
+   "taker_fee_bps": 5.5,
+   "fees_source_url": "https://www.bybit.com/en/help-center/article/Trading-Fee-Structure",
+   "fees_quote": [
+    " |  VIP Level  |  |  Spot Trading*  (Crypto-Crypto)  |  |  Perpetual & Expiry Contracts Trading  (Crypto and TradFi Perpetuals)  |  |  Options Trading  | ",
+    " |  Taker Fee Rate  |  |  Maker Fee Rate  |  |  Taker Fee Rate  |  |  Maker Fee Rate  |  |  Taker Fee Rate  |  |  Maker Fee Rate  | ",
+    " |  VIP 0  |  |  0.1000%  |  |  0.1000%  |  |  0.0550%  |  |  0.0200%  |  |  0.0300%  |  |  0.0200%  | "
+   ],
+   "checked_at": "2026-12-11",
+   "fees_note": "VIP 0 perpetual and futures taker rate; spot is 10 bps and rates can vary by region.",
+   "conditions": [
+    {
+     "text": "The sign-up page for the cp0x link offers a $20 bonus for creating an account and passing identity verification.",
+     "source_url": "https://cp0x.com/deals/bybit"
+    },
+    {
+     "text": "Zero-fee trading pairs for Spot, Derivatives, and Options are excluded.",
+     "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ"
+    }
+   ]
+  },
+  "utorg": {
+   "category": "payments",
+   "cp0x": [
+    {
+     "kind": "loyalty",
+     "value": null,
+     "unit": null,
+     "applies_to": "cp0x loyalty",
+     "quote": "cp0x loyalty",
+     "source_url": "https://cp0x.com/deals/utorg"
+    }
+   ],
+   "original": {
+    "status": "not_applicable"
+   },
+   "taker_fee_bps": null,
+   "fees_source_url": null,
+   "checked_at": "2026-12-11"
+  }
+ }
+}

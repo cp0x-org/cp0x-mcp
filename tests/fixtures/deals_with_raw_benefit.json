@@ -1,0 +1,122 @@
+{
+ "deals": [
+  {
+   "slug": "ondo_perps",
+   "title": "Ondo Perps",
+   "description": "Ondo Perps: perpetual futures on US stocks, indices and gold 24/7 Ondo Perps is a perpetual futures exchange for US stocks, ETFs, stock indices and commodities that trades around the clock, weekends included. Leverage goes up to 20x, funding is settled every hour, and tokenized stocks are accepted as collateral next to USDC. Key features Perpetuals on US stocks (Nvidia, Tesla, Apple and more), ETFs, the S&P 500 and Nasdaq 100 indices, gold, silver and oil 24/7 trading, weekends included Leverage up to 20x Funding settled every hour Tokenized stocks as collateral alongside USDC Weekly USDC reward pool shared by trading activity: 175,000 USDC every week since mid-July 5,000,000 Ondo Points a week from the Ondo Foundation for trading volume and open interest Ondo Perps referral code: JL59WM Sign up through the cp0x referral link to get 5% off trading fees: app.ondoperps.xyz/?ref=JL59WM The code JL59WM can also be applied manually in the Referrals section of the app.",
+   "preview": "Ondo Perps referral code JL59WM: 5% off trading fees. Trade perpetual futures on US stocks, indices and gold 24/7 with up to 20x leverage via cp0x.",
+   "bonus": "5% off trading fees",
+   "link": "https://app.ondoperps.xyz/?ref=JL59WM",
+   "code": "JL59WM",
+   "image_src": "/uploads/deals/logos/1790485864_ondo-perps-favicon.svg",
+   "page_url": "https://cp0x.com/deals/ondo_perps",
+   "races": [],
+   "benefit": {
+    "category": "perps",
+    "cp0x": [
+     {
+      "kind": "fee_discount",
+      "value": 9,
+      "unit": "%",
+      "applies_to": "trading_fees",
+      "quote": "9% off your fees for accounts registered from December 8, 2026 to January 7, 2027",
+      "source_url": "https://cp0x.com/deals/ondo_perps",
+      "valid_from": "2026-12-08",
+      "valid_until": "2027-01-07",
+      "then": {
+       "value": 5,
+       "quote": "5% for accounts registered at other times",
+       "source_url": "https://cp0x.com/deals/ondo_perps"
+      }
+     }
+    ],
+    "original": {
+     "status": "none",
+     "items": [
+      {
+       "kind": "other",
+       "value": null,
+       "unit": null,
+       "applies_to": "standard_referral",
+       "quote": "Standard referral.",
+       "source_url": "https://docs.example/ref"
+      }
+     ]
+    },
+    "taker_fee_bps": 5,
+    "fees_source_url": "https://docs.example/fees",
+    "checked_at": "2026-12-11"
+   }
+  },
+  {
+   "slug": "risex",
+   "title": "RISEx",
+   "description": "Fully onchain order books used to be a dream — the tech simply wasn't fast enough. RISEx shows the time has come. It's a perp DEX and the flagship product of RISE, an ultra-fast Ethereum L2 (the chain itself is backed by Vitalik Buterin, the founders of Aave and Polygon, plus Galaxy Digital, Finality Capital and DACM). Order book updates land in about 1 millisecond. The feel is pure CEX — no lag, no waiting — yet every order, position and piece of collateral lives onchain. And unlike Hyperliquid or Lighter, the order book isn't sealed off in its own chain: it shares state with the rest of DeFi on RISE. Same block, same transaction, full atomicity. Other protocols can plug into it directly. Features so far: portfolio margin where your whole account works as collateral and idle margin earns yield automatically, the XLP market-making vault, deposits from Ethereum, Arbitrum and Base. Stocks, FX and commodities with 24/7 trading are next on the roadmap. We're still very early: the exchange runs in private mainnet (invite codes only), liquidity and the list of pairs are still growing. The points program launched on July 20 with retro rewards promised to early users, and exchange points = exchange tokens = chain tokens. Farming terms and the API are in the docs . As always, cp0x shares the majority of our affiliate earnings via leaderboards! Register via our ref link: https://www.rise.trade/invite/cp0xbest Main Leaderboard: 12k points GTD Guaranteed starting prize pool of 12,000 points. The pool may grow as activity increases. Requirements: Register on the exchange using our ref link: https://www.rise.trade/invite/cp0xbest Leaderboard ranking is based on trading volume Starts July 22 (UTC) Rewards vest after TGE Plus direct benefits for registering via our link: 20% point boost credited straight to your account Tier 3 fee discount for the first 60 days after the leaderboard starts (via monthly rebates) To the leaderboard Big July Race Big July Race is a trading competition for users registered via the cp0x referral link. Prize pool: $20,000 USDC guaranteed. If total trading volume across all users exceeds 500M, the pool grows by $5,000 — and again for every additional 250M. Requirements: Register on the exchange using our ref link: https://www.rise.trade/invite/cp0xbest Ranking is based on trading volume Period: July 22 – August 21 inclusive (start at 00:00 UTC, finish at 23:59 UTC) No vesting, rewards paid in USDC after the race ends To the leaderboard For questions and discussions, check the dedicated thread on our Telegram .",
+   "preview": "RISEx is a fully onchain perpetuals exchange built on RISE Chain. Every trade, every position, and every piece of collateral exists onchain, settled in realtime with the same guarantees as any other RISE transaction.",
+   "bonus": "+20% points + Tier 3 (60d) + leaderboard + races",
+   "link": "https://www.rise.trade/invite/cp0xbest",
+   "code": "",
+   "image_src": "/uploads/deals/logos/1784578840_risex_logo.png",
+   "page_url": "https://cp0x.com/deals/risex",
+   "races": [
+    {
+     "code": "leaderboard",
+     "title": "Leaderboard",
+     "start_at": "2026-07-22T00:00:00Z",
+     "status": "active"
+    },
+    {
+     "code": "risex_july",
+     "title": "July race",
+     "start_at": "2026-07-22T00:00:00Z",
+     "end_at": "2026-08-22T00:00:00Z",
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "slug": "extended",
+   "title": "Extended",
+   "description": "In the past six months, new exchanges have been dropping like memecoins — fast and unexpected. Now the ex-Revolut team has launched extended.exchange (aka “x10”) — a perp DEX built by a small but skilled crew ( team info ). Trade crypto and TradFi markets with up to 100x leverage, enjoy a lag-free interface, and earn passively with their Vault product. We’re still early: the points program launched just on April 29. 1.2 million points distributed weekly — for both trading and LPing ( details here ). Low competition = more points for those who brave the current liquidity. As always, cp0x shares the majority of our affiliate earnings via leaderboards! Main Leaderboard:  100k points GTD Guaranteed minimum prize pool of 100k points. If we receive more than that from your trading activity, the prize pool increases proportionally — 2/3 of all affiliate points go back to you. x10 has a dynamic affiliate % based on monthly activity, but you can expect around 20% back in points. Requirements: Register on the exchange using our ref link: https://app.extended.exchange/join/CP0X Leaderboard ranking is based on trading volume (min $100k volume to qualify — takers and makers alike!) Rewards will be distributed post-TGE, based on final point conversion. March Race March Race is a trading competition for users registered via the cp0x referral link. Prize pool: $10,000 USDC Winners: Top 25 traders Ranking: by paid trading fees Top prizes: 1st — $3,500 2nd — $1,900 3rd — $1,300 4th — $1,000 5th — $700 Period: March 12 – April 30 (start at 00:00 UTC, finish as 23:59 UTC) To the leaderboard January  Race January    Race is a trading competition for users registered via the cp0x referral link. Prize pool: $10,000 USDC Winners: Top 25 traders Ranking: by paid trading fees Top prizes: 1st — $3,500 2nd — $1,900 3rd — $1,300 4th — $1,000 5th — $700 Period: January 7 – February 7 (start at 00:00 UTC) cp0x bonuses: 20% bonus to points 15% credited directly to the account 5% distributed via the cp0x leaderboard To the leaderboard Trader Races: Mini-leaderboards within the main battle. First race: $10,000 over 2 months Ends July 10. Requirements (in addition to using our ref link): Prizes go to top 25 users, weighted by fees paid Rewards in USDC, distributed after the race ends Before jumping in, read the docs: https://docs.extended.exchange/ You'll find the vision, roadmap, Vault details, and even a $500k bounty program. To check if your account is linked to cp0x: Click your wallet address (top right), and if needed, enter referral code CP0X to retroactively connect your account.   For questions and discussions, check the dedicated thread on our Telegram .",
+   "preview": "Extended is a self-custody exchange with on-chain settlement and full transparency, built as an alternative to centralized platforms. It currently offers perpetual contracts on crypto and traditional assets with USDC collateral and up to 100x leverage.",
+   "bonus": "+20% points, 200k points leaderboard + races",
+   "link": "https://app.extended.exchange/join/CP0X",
+   "image_src": "/uploads/deals/logos/1746469710_Logomark-colorfull.svg",
+   "page_url": "https://cp0x.com/deals/extended",
+   "races": [
+    {
+     "code": "leaderboard",
+     "title": "Leaderboard",
+     "end_at": "2025-06-01T00:00:00Z",
+     "status": "completed"
+    },
+    {
+     "code": "extended_race",
+     "title": "Traders race",
+     "status": "active"
+    },
+    {
+     "code": "extended_race_january",
+     "title": "January race",
+     "start_at": "2026-01-07T00:00:00Z",
+     "end_at": "2026-02-06T23:59:59Z",
+     "status": "completed"
+    },
+    {
+     "code": "extended_race_march",
+     "title": "March race",
+     "start_at": "2026-03-12T00:00:00Z",
+     "end_at": "2026-04-30T23:59:59Z",
+     "status": "completed"
+    },
+    {
+     "code": "extended_race_may",
+     "title": "May race",
+     "start_at": "2026-05-10T00:00:00Z",
+     "end_at": "2026-06-30T23:59:59Z",
+     "status": "completed"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1122 @@
+{
+ "ammalgam": {
+  "category": "defi",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "text": "The LP deal is closed, but the Ammalgam app is live. Anyone can deposit into its pools through the cp0x link without approval. These are regular pool deposits with a variable yield; the LP deal terms (AMG tokens, fee share, fee discount) don't apply to them."
+   },
+   {
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "text": "Deposit ETH or USDC for 90 or 180 days. Hard lock format: if the deposit amount decreases by any amount, all accrued rewards are forfeited."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "AMG_referral_rewards_returned_to_participants_90_or_180_day_lock",
+    "kind": "token_bonus",
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "unit": "%",
+    "value": 5
+   },
+   {
+    "applies_to": "protocol_fee_revenue_share_90_or_180_day_lock",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "unit": "%",
+    "value": 50
+   },
+   {
+    "applies_to": "vault_management_and_performance_fees_90_or_180_day_lock",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "unit": "%",
+    "value": 50
+   },
+   {
+    "applies_to": "base_AMG_allocation_with_12_month_linear_vesting",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/ammalgam",
+    "unit": "%",
+    "value": 33
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "searched": [
+    "https://docs.ammalgam.xyz/docs/overview",
+    "https://app.ammalgam.xyz/",
+    "https://ammalgam.xyz/",
+    "https://www.notion.so/duelinggalois/Ammalgam-Vaults-29b3195c2bf580c98cf0d5f6e8622ffe"
+   ],
+   "status": "not_found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "arcus": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://docs.arcus.xyz/concepts/perpetuals/fees",
+    "text": "Zero fees and maker rebates are not affected."
+   },
+   {
+    "source_url": "https://cp0x.com/deals/arcus",
+    "text": "No separate invite code is needed while automatic distribution is enabled and codes are available."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "positive_perp_trading_fees",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/arcus",
+    "unit": "%",
+    "value": 5
+   },
+   {
+    "applies_to": "perpetuals_access_through_an_automatically_assigned_invite_code",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/arcus",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 5,
+    "kind": "fee_discount",
+    "original": 5,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Base-tier taker rate for crypto perpetuals; RWA perpetuals (equities, commodities, indices) start at 2.25 bps taker and 0 maker, and spot Stock Token trading carries no Arcus fee.",
+  "fees_source_url": "https://help.arcus.xyz/faq/arcus-perps-faq/fees/what-are-the-perp-fee-tiers",
+  "original": {
+   "items": [
+    {
+     "applies_to": "positive_maker_and_taker_fees_under_any_referral_code",
+     "kind": "fee_discount",
+     "source_url": "https://docs.arcus.xyz/concepts/perpetuals/fees",
+     "unit": "%",
+     "value": 5
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://help.arcus.xyz/faq/arcus-perps-faq/fees/what-are-the-perp-fee-tiers",
+   "saving_usd": 0.225,
+   "saving_vs_original_usd": 0.0,
+   "taker_fee_bps": 4.5
+  },
+  "stale": false,
+  "taker_fee_bps": 4.5
+ },
+ "backpack": {
+  "category": "exchange",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "trading_fees_weekly_automatic_rebate_excluding_stock_perpetuals",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/backpack",
+    "unit": "%",
+    "value": 20
+   },
+   {
+    "applies_to": "cp0x_trading_races_when_running",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/backpack",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 20,
+    "kind": "fee_rebate",
+    "original": 0,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Lowest-tier perpetual futures taker rate; the spot taker rate is 10 bps.",
+  "fees_source_url": "https://support.backpack.exchange/exchange/trading/trading-fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "standard_referral_no_stated_invitee_bonus",
+     "kind": "other",
+     "source_url": "https://support.backpack.exchange/exchange/programs/referrals",
+     "unit": null,
+     "value": null
+    }
+   ],
+   "status": "none"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://support.backpack.exchange/exchange/trading/trading-fees",
+   "saving_usd": 1.0,
+   "saving_vs_original_usd": 1.0,
+   "taker_fee_bps": 5
+  },
+  "stale": false,
+  "taker_fee_bps": 5
+ },
+ "bybit": {
+  "category": "exchange",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/bybit",
+    "text": "The sign-up page for the cp0x link offers a $20 bonus for creating an account and passing identity verification."
+   },
+   {
+    "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ",
+    "text": "Zero-fee trading pairs for Spot, Derivatives, and Options are excluded."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "the_standard_Bybit_new_user_rewards",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/bybit",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_note": "VIP 0 perpetual and futures taker rate; spot is 10 bps and rates can vary by region.",
+  "fees_source_url": "https://www.bybit.com/en/help-center/article/Trading-Fee-Structure",
+  "original": {
+   "items": [
+    {
+     "applies_to": "signup_from_2026_10_10_1200_UTC_first_trade_50_USDT_within_14_days",
+     "kind": "other",
+     "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ",
+     "unit": "USD",
+     "value": 50
+    },
+    {
+     "applies_to": "signup_from_2026_10_10_1200_UTC_trade_500_USDT_within_30_days_after_first_trade",
+     "kind": "other",
+     "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ",
+     "unit": "USD",
+     "value": 100
+    },
+    {
+     "applies_to": "signup_from_2026_10_10_1200_UTC_trade_10000_USDT_within_30_days_after_first_trade",
+     "kind": "other",
+     "source_url": "https://www.bybit.com/en/help-center/article/Bybit-Referral-Program-General-FAQ",
+     "unit": "USD",
+     "value": 100
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": 5.5
+ },
+ "curvance": {
+  "category": "lending",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "Bytes_automatically",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/curvance",
+    "unit": "%",
+    "value": 20
+   },
+   {
+    "applies_to": "platform_fees_manual_rebate",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/curvance",
+    "unit": "%",
+    "value": 20
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "searched": [
+    "https://app.curvance.com/bytes?tab=referral",
+    "https://app.curvance.com/leaderboard/referrals",
+    "https://app.curvance.com/leaderboard/referrals?referral=web3_air",
+    "https://docs.curvance.com/app"
+   ],
+   "status": "not_found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "ethena": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/ethena",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "extended": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates",
+    "text": "If you joined through a referral link before TGE and your total trading volume is below $25M at TGE, your discount restarts at TGE: a fresh 30 days, with your volume toward the $25M counted from zero."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/extended",
+    "unit": "%",
+    "value": 10
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 10,
+    "kind": "fee_discount",
+    "original": 10,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Tier 1 (<$5M 30-day volume, no XTEN stake) crypto perpetuals taker rate; RWA perpetuals start at 1.5 bps and spot at 5.5 bps.",
+  "fees_source_url": "https://docs.extended.exchange/extended-resources/trading/trading-fees-and-rebates",
+  "original": {
+   "items": [
+    {
+     "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
+     "kind": "fee_discount",
+     "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates",
+     "unit": "%",
+     "value": 10
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://docs.extended.exchange/extended-resources/trading/trading-fees-and-rebates",
+   "saving_usd": 0.35,
+   "saving_vs_original_usd": 0.0,
+   "taker_fee_bps": 3.5
+  },
+  "stale": false,
+  "taker_fee_bps": 3.5
+ },
+ "fluence": {
+  "category": "depin",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "Pointless_program_points",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/fluence",
+    "unit": "%",
+    "value": 30
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 30,
+    "kind": "points_boost",
+    "note": "original size not stated",
+    "original": null,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_source_url": null,
+  "original": {
+   "items": [
+    {
+     "applies_to": "Pointless_points_for_verified_referrals",
+     "kind": "points_boost",
+     "source_url": "https://fluence.ai/blog/fluence-monthly-recap-june-2025/",
+     "unit": null,
+     "value": null
+    }
+   ],
+   "searched": [
+    "https://fluence.ai/blog/fluence-monthly-recap-june-2025/",
+    "https://fluence.ai/blog/fluence-pointless-program/",
+    "https://pointless.fluence.ai/"
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "graph": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "share_of_cp0x_indexer_rewards_and_query_fees",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/graph",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "hyperliquid": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/hyperliquid",
+    "text": "The discount doesn't apply to vaults and sub-accounts."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "trading_fees_first_25M_USD_volume",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/hyperliquid",
+    "unit": "%",
+    "value": 4
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 4,
+    "kind": "fee_discount",
+    "original": 4,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Base-tier perpetual taker rate before referral or staking discounts.",
+  "fees_source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "trading_fees_first_25M_USD_volume",
+     "kind": "fee_discount",
+     "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals",
+     "unit": "%",
+     "value": 4
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+   "saving_usd": 0.18,
+   "saving_vs_original_usd": 0.0,
+   "taker_fee_bps": 4.5
+  },
+  "stale": false,
+  "taker_fee_bps": 4.5
+ },
+ "infinex": {
+  "category": "wallet",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/infinex",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "lido": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/lido",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "lighter": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/lighter",
+    "text": "Lighter only accepts a referral code at sign-up and doesn't let you add it later, so open the cp0x link before you create your account."
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "Only referrals made on or after July 28, 2026 qualify for the program, or older referred users on a Standard account type."
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "Kickbacks & rebates for both referrers and referees are paid out weekly as L2 Transfers, in LIT tokens"
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "There is a $1 minimum for payouts."
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "Liquidation fees do not count towards kickbacks or discounts."
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "Trades executed through the [partner attribution](https://docs.lighter.xyz/programs/partner-attribution.md) program, with non-zero integrator fees, are not considered for kickbacks and rebates."
+   },
+   {
+    "source_url": "https://docs.lighter.xyz/programs/referral-program",
+    "text": "Referee discounts stop once the referee’s cumulative trading volume since the program started passes $100M, and the referrer’s kickbacks on that referee stop once it passes $1B."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "paid_trading_fees_rebated_each_monday",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/lighter",
+    "unit": "%",
+    "value": 10
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 10,
+    "kind": "fee_rebate",
+    "original": 10,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Standard account, regular perpetual and spot orders; other account types differ.",
+  "fees_source_url": "https://docs.lighter.xyz/trading/trading-fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "paid_trading_fees_rebated_each_monday",
+     "kind": "fee_rebate",
+     "source_url": "https://docs.lighter.xyz/programs/referral-program",
+     "unit": "%",
+     "value": 10
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://docs.lighter.xyz/trading/trading-fees",
+   "saving_usd": 0.0,
+   "saving_vs_original_usd": 0.0,
+   "taker_fee_bps": 0
+  },
+  "stale": false,
+  "taker_fee_bps": 0
+ },
+ "mellow": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/mellow",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "nansen": {
+  "category": "analytics",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "Nansen_Pro_subscription_and_API_credits",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/nansen",
+    "unit": "%",
+    "value": 10
+   },
+   {
+    "applies_to": "trading_fees_on_every_trade_in_Nansen",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/nansen",
+    "unit": "%",
+    "value": 10
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 10,
+    "kind": "fee_discount",
+    "original": 10,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_source_url": null,
+  "original": {
+   "items": [
+    {
+     "applies_to": "paid_plans_and_API_purchases",
+     "kind": "fee_discount",
+     "source_url": "https://release.nansen.ai/help/articles/5160771-affiliate-program",
+     "unit": "%",
+     "value": 10
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "ondo_perps": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "trading_fees",
+    "kind": "fee_discount",
+    "source_url": "https://cp0x.com/deals/ondo_perps",
+    "unit": "%",
+    "value": 5
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 5,
+    "kind": "fee_discount",
+    "original": 5,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Base-tier perpetual futures taker rate before referral discounts.",
+  "fees_source_url": "https://docs.ondoperps.xyz/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "trading_fees_during_referral_program",
+     "kind": "fee_discount",
+     "source_url": "https://ondoperps.xyz/blog/multiple-ways-to-earn",
+     "unit": "%",
+     "value": 5
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://docs.ondoperps.xyz/fees",
+   "saving_usd": 0.25,
+   "saving_vs_original_usd": 0.0,
+   "taker_fee_bps": 5
+  },
+  "stale": false,
+  "taker_fee_bps": 5
+ },
+ "paradex": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "trading_activity_XP_5_percent_standard_plus_3_percent_shared_by_cp0x",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/paradex",
+    "unit": "%",
+    "value": 8
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 8,
+    "kind": "points_boost",
+    "original": 5,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Retail rate on all products.",
+  "fees_source_url": "https://docs.paradex.trade/trading/trading-fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "trading_activity_XP",
+     "kind": "points_boost",
+     "source_url": "https://docs.paradex.trade/docs/xp-referrals/affiliate-referrals",
+     "unit": "%",
+     "value": 5
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": 0
+ },
+ "polymarket_perps": {
+  "category": "prediction",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "standard_terms_no_referee_bonus",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/polymarket_perps",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_note": "Entry-tier taker rate for new accounts; builder fees are separate.",
+  "fees_source_url": "https://docs.polymarket.com/perps/learn-about-trading/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "invited_Perps_trader",
+     "kind": "other",
+     "source_url": "https://docs.polymarket.com/perps/referral-program",
+     "unit": null,
+     "value": null
+    }
+   ],
+   "status": "none"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": 5
+ },
+ "preddy": {
+  "category": "prediction",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/preddy",
+    "text": "Rebates are paid every 30 days once they exceed $5; smaller amounts carry over and don't expire."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "Preddy_fees_rebated_every_30_days_over_5_USD",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/preddy",
+    "unit": "%",
+    "value": 20
+   },
+   {
+    "applies_to": "share_of_the_50_percent_of_Preddy_builder_drop_promised_to_all_Preddy_users",
+    "kind": "token_bonus",
+    "source_url": "https://cp0x.com/deals/preddy",
+    "unit": "tokens",
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "searched": [
+    "https://preddy.trade/affiliate",
+    "https://preddy.trade/",
+    "https://preddy.trade/referrals"
+   ],
+   "status": "not_found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "qfex": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/qfex",
+    "text": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)"
+   },
+   {
+    "source_url": "https://docs.qfex.com/qfex/referral",
+    "text": "Fees from a trade side attributed to a builder code generate no referral or affiliate commission at any level, no standard 10% trader rebate, and no additional affiliate-funded rebate."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/qfex",
+    "unit": "%",
+    "value": 37
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 37,
+    "kind": "fee_rebate",
+    "original": 10,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
+  "fees_source_url": "https://docs.qfex.com/qfex/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code_refunded_daily",
+     "kind": "fee_rebate",
+     "source_url": "https://docs.qfex.com/qfex/referral",
+     "unit": "%",
+     "value": 10
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": {
+   "fees_source_url": "https://docs.qfex.com/qfex/fees",
+   "saving_usd": 1.85,
+   "saving_vs_original_usd": 1.35,
+   "taker_fee_bps": 5
+  },
+  "stale": false,
+  "taker_fee_bps": 5
+ },
+ "risex": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "conditions": [
+   {
+    "source_url": "https://cp0x.com/deals/risex",
+    "text": "The referral is fixed when you accept the invite and can't be switched later, so use the cp0x link with the wallet you plan to trade from."
+   }
+  ],
+  "cp0x": [
+   {
+    "applies_to": "points_credited_directly",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/risex",
+    "unit": "%",
+    "value": 20
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 20,
+    "kind": "points_boost",
+    "original": 0,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "Lowest-tier perpetual taker rate.",
+  "fees_source_url": "https://docs.risechain.com/docs/risex/trading/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "standard_referral_no_stated_invitee_bonus",
+     "kind": "other",
+     "source_url": "https://docs.risechain.com/docs/risex/rewards/Referrals-Affiliates-Program",
+     "unit": null,
+     "value": null
+    }
+   ],
+   "status": "none"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": 3
+ },
+ "symbiotic": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/symbiotic",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "tally_arb": {
+  "category": "governance",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/tally_arb",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "tally_op": {
+  "category": "governance",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/tally_op",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "tramplin": {
+  "category": "staking",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "Tramplin_Points_on_first_stake",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/tramplin",
+    "unit": "x",
+    "value": 2
+   }
+  ],
+  "delta": [
+   {
+    "better": false,
+    "cp0x": 2,
+    "kind": "points_boost",
+    "original": 2,
+    "unit": "x",
+    "worse": false
+   }
+  ],
+  "fees_source_url": null,
+  "original": {
+   "items": [
+    {
+     "applies_to": "effective_stake_on_first_deposit",
+     "kind": "points_boost",
+     "source_url": "https://blog.tramplin.io/introducing-tramplins-referral-program/",
+     "unit": "x",
+     "value": 2
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "utorg": {
+  "category": "payments",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "cp0x loyalty",
+    "kind": "loyalty",
+    "source_url": "https://cp0x.com/deals/utorg",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": null,
+  "fees_source_url": null,
+  "original": {
+   "status": "not_applicable"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ },
+ "variational_omni": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "points",
+    "kind": "points_boost",
+    "source_url": "https://cp0x.com/deals/variational_omni",
+    "unit": "%",
+    "value": 18
+   },
+   {
+    "applies_to": "silver_tier_first_90_days",
+    "kind": "tier_upgrade",
+    "source_url": "https://cp0x.com/deals/variational_omni",
+    "unit": null,
+    "value": null
+   },
+   {
+    "applies_to": "share_of_cp0x_affiliate_tokens",
+    "kind": "token_bonus",
+    "source_url": "https://cp0x.com/deals/variational_omni",
+    "unit": "tokens",
+    "value": null
+   },
+   {
+    "applies_to": "cp0x_trading_race_access",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/variational_omni",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 18,
+    "kind": "points_boost",
+    "original": 0,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_note": "No trading fees on Omni; spreads and other costs are separate.",
+  "fees_source_url": "https://docs.variational.io/omni/trading/fees",
+  "original": {
+   "items": [
+    {
+     "applies_to": "standard_referral_no_stated_invitee_bonus",
+     "kind": "other",
+     "source_url": "https://docs.variational.io/omni/rewards/referrals",
+     "unit": null,
+     "value": null
+    }
+   ],
+   "status": "none"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": 0
+ },
+ "vooi": {
+  "category": "perps",
+  "checked_at": "2026-12-11",
+  "cp0x": [
+   {
+    "applies_to": "VOOI_fees_rebated_to_wallet",
+    "kind": "fee_rebate",
+    "source_url": "https://cp0x.com/deals/vooi",
+    "unit": "%",
+    "value": 40
+   },
+   {
+    "applies_to": "cp0x_referral_bonuses_on_Extended_and_Lighter_Robinhood_Chain_through_VOOI",
+    "kind": "other",
+    "source_url": "https://cp0x.com/deals/vooi",
+    "unit": null,
+    "value": null
+   }
+  ],
+  "delta": [
+   {
+    "better": true,
+    "cp0x": 40,
+    "kind": "fee_rebate",
+    "original": 10,
+    "unit": "%",
+    "worse": false
+   }
+  ],
+  "fees_source_url": null,
+  "original": {
+   "items": [
+    {
+     "applies_to": "VOOI_Ultra_app_fees_only",
+     "kind": "fee_rebate",
+     "source_url": "https://ultra.vooi.io/referral",
+     "unit": "%",
+     "value": 10
+    }
+   ],
+   "status": "found"
+  },
+  "per_10k_usd_traded": null,
+  "stale": false,
+  "taker_fee_bps": null
+ }
+}

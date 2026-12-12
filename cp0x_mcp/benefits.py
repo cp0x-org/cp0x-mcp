@@ -1,7 +1,9 @@
 """Compare referral benefits and illustrate them with live race standings."""
 
+import copy
 import json
 import math
+import re
 from datetime import date, datetime, timezone
 from importlib.resources import files
 from pathlib import Path
@@ -28,10 +30,74 @@ def _number(value) -> bool:
 
 def _without_quotes(value):
     if isinstance(value, dict):
-        return {key: _without_quotes(item) for key, item in value.items() if key not in {"quote", "fees_quote"}}
+        return {key: _without_quotes(item) for key, item in value.items() if key not in {"quote", "fees_quote", "cap_quote"}}
     if isinstance(value, list):
         return [_without_quotes(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
     return value
+
+
+def _strict_json(value):
+    """Replace non-finite floats with None at any depth."""
+    if isinstance(value, dict):
+        return {key: _strict_json(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_strict_json(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def _parse_date(value) -> date | None:
+    """Parse a strict YYYY-MM-DD calendar date; anything else is None."""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _resolve_item(item: dict, today: date) -> dict | None:
+    if not isinstance(item, dict) or not ({"valid_from", "valid_until", "then"} & item.keys()):
+        return item
+    start, end = item.get("valid_from"), item.get("valid_until")
+    end_date = _parse_date(end)
+    if end_date is None:
+        return None  # a term without a computable end cannot be evaluated
+    start_date = None
+    if "valid_from" in item:
+        start_date = _parse_date(start)
+        if start_date is None or start_date > end_date:
+            return None
+    if "then" in item and not (isinstance(item["then"], dict) and _number(item["then"].get("value"))):
+        return None  # a successor without a numeric value makes the term unevaluable
+    if start_date is not None and today < start_date:
+        phase = "before"
+    elif today > end_date:
+        phase = "after"
+    else:
+        phase = "now"
+    if phase != "now" and not item.get("then"):
+        return None  # outside its term with no successor: the item is absent
+    resolved = {key: value for key, value in item.items() if key not in {"valid_from", "valid_until", "then"}}
+    if phase != "now":
+        then = item["then"]
+        for key in ("value", "applies_to"):
+            if key in then:
+                resolved[key] = then[key]
+    resolved["term"] = {"from": start, "until": end, "phase": phase}
+    return resolved
+
+
+def resolve_terms(record: dict, today: date) -> dict:
+    """Project a record onto the values in force on `today`; the input is not changed."""
+    projected = copy.deepcopy(record)
+    if isinstance(projected.get("cp0x"), list):
+        resolved = [_resolve_item(item, today) for item in projected["cp0x"]]
+        projected["cp0x"] = [item for item in resolved if item is not None]
+    return projected
 
 
 def _numeric_items(items: list[dict]) -> dict:
@@ -51,9 +117,40 @@ def _fee_percent(items: list[dict]):
     return sum(values) if values else None
 
 
+def _bad_cap(item: dict) -> bool:
+    """A cap key is present but its value is not a finite number >= 10 000."""
+    if "volume_cap_usd" not in item:
+        return False
+    cap = item["volume_cap_usd"]
+    return not (_number(cap) and cap >= 10000)
+
+
+def _cap_unestimable(item: dict, taker_bps) -> bool:
+    """The item carries a cap key that cannot be priced: bad cap value or no positive finite taker rate."""
+    if "volume_cap_usd" not in item:
+        return False
+    return _bad_cap(item) or not (_number(taker_bps) and taker_bps > 0)
+
+
+def _is_fee_percent(item) -> bool:
+    return (isinstance(item, dict) and item.get("kind") in _FEE_KINDS
+            and item.get("unit") == "%" and _number(item.get("value")))
+
+
+def _capped_percent(items: list[dict]):
+    """Sum fee percents under each item's cap on $10 000; None entry-wise via _bad_cap."""
+    values = []
+    for item in items:
+        if item.get("kind") in _FEE_KINDS and item.get("unit") == "%" and _number(item.get("value")):
+            cap = item.get("volume_cap_usd")
+            share = max(0, min(1, cap / 10000)) if "volume_cap_usd" in item and not _bad_cap(item) else 1
+            values.append(item["value"] * share)
+    return sum(values) if values else None
+
+
 def calculate_benefit(record: dict, today: date) -> dict:
     """Compute comparable numeric benefits without changing the source record."""
-    benefit = _without_quotes(record)
+    benefit = _without_quotes(resolve_terms(record, today))
     cp0x_items = benefit.get("cp0x", [])
     original = benefit.get("original", {})
     original_items = [] if original.get("status") == "none" else original.get("items", [])
@@ -70,7 +167,13 @@ def calculate_benefit(record: dict, today: date) -> dict:
             cp0x_value = cp0x_values.get(pair)
             original_value = original_values.get(pair, 0)
             note = None
-            if cp0x_value is None:
+            # A sum that overflowed to a non-finite float is unknown before any flag is computed.
+            overflowed = False
+            if isinstance(cp0x_value, float) and not math.isfinite(cp0x_value):
+                cp0x_value, overflowed = None, True
+            if isinstance(original_value, float) and not math.isfinite(original_value):
+                original_value = None
+            if cp0x_value is None and not overflowed:
                 note = "not stated for the cp0x code"
             elif pair not in original_values and kind in unsized_original_kinds:
                 original_value = None
@@ -87,24 +190,30 @@ def calculate_benefit(record: dict, today: date) -> dict:
     benefit["delta"] = delta
     benefit["per_10k_usd_traded"] = None
     taker_bps = benefit.get("taker_fee_bps")
-    percent = _fee_percent(cp0x_items)
+    percent = _capped_percent(cp0x_items)
+    cp0x_cap_bad = any(_cap_unestimable(item, taker_bps) for item in cp0x_items if _is_fee_percent(item))
+    original_cap_bad = any(_cap_unestimable(item, taker_bps) for item in original_items if _is_fee_percent(item))
     if _number(taker_bps) and percent is not None:
-        original_percent = _fee_percent(original_items)
-        original_fee_unknown = original_percent is None and bool(_FEE_KINDS & unsized_original_kinds)
-        benefit["per_10k_usd_traded"] = {
-            "taker_fee_bps": taker_bps,
-            "fees_source_url": benefit.get("fees_source_url"),
-            "saving_usd": taker_bps * percent / 100,
-            "saving_vs_original_usd": (
-                taker_bps * (percent - (original_percent or 0)) / 100
-                if original.get("status") in {"found", "none"} and not original_fee_unknown else None
-            ),
-        }
+        original_percent = _capped_percent(original_items)
+        original_fee_unknown = (original_percent is None and bool(_FEE_KINDS & unsized_original_kinds)) \
+            or original_cap_bad
+        if cp0x_cap_bad:
+            benefit["per_10k_usd_traded"] = None
+        else:
+            benefit["per_10k_usd_traded"] = {
+                "taker_fee_bps": taker_bps,
+                "fees_source_url": benefit.get("fees_source_url"),
+                "saving_usd": taker_bps * percent / 100,
+                "saving_vs_original_usd": (
+                    taker_bps * (percent - (original_percent or 0)) / 100
+                    if original.get("status") in {"found", "none"} and not original_fee_unknown else None
+                ),
+            }
     try:
         benefit["stale"] = (today - date.fromisoformat(benefit["checked_at"])).days > 30
     except (KeyError, TypeError, ValueError):
         benefit["stale"] = True
-    return benefit
+    return _strict_json(benefit)
 
 
 def _base_benefits(items: list[dict]) -> list[str]:
@@ -154,16 +263,29 @@ def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
         amount = entry.get(ranked_by)
         saving = None
         if percent is not None and _number(amount):
-            if ranked_by == "fees":
-                # Paid fees already include discounts; rebates use the paid amount directly.
-                saving = sum(
-                    amount * item["value"] / (
-                        100 - item["value"] if item["kind"] == "fee_discount" else 100
-                    )
-                    for item in fee_items
-                )
-            elif _number(taker_bps):
-                saving = amount * taker_bps / 10000 * percent / 100
+            saving = 0
+            for item in fee_items:
+                value = item["value"]
+                has_cap = "volume_cap_usd" in item
+                if has_cap and (_cap_unestimable(item, taker_bps) or ranked_by == "fees"):
+                    # An invalid cap leaves the saving unknown; a cap cannot be applied to fees.
+                    saving = None
+                    break
+                if ranked_by == "fees":
+                    if item["kind"] == "fee_discount" and value >= 100:
+                        saving = None
+                        break
+                    # Paid fees already include discounts; rebates use the paid amount directly.
+                    part = amount * value / (100 - value if item["kind"] == "fee_discount" else 100)
+                elif _number(taker_bps):
+                    part = amount * taker_bps / 10000 * value / 100
+                else:
+                    saving = None
+                    break
+                if has_cap:
+                    cap = item["volume_cap_usd"]
+                    part = min(part, cap * taker_bps / 10000 * value / 100)
+                saving += part
         race_prize = entry.get(prize_column)
         cases.append({
             "case": name, "rank": entry["rank"], ranked_by: amount,
@@ -174,7 +296,7 @@ def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
                 else None
             ),
         })
-    return {
+    return _strict_json({
         "race": {
             "code": race.get("code"), "title": race.get("title"), "ranked_by": ranked_by,
             "ends_at": race.get("end_at"),
@@ -184,4 +306,4 @@ def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
         "cases": cases,
         "base_benefits": _base_benefits(benefit.get("cp0x", [])),
         "note": RACE_NOTE,
-    }
+    })

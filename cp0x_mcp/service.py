@@ -266,14 +266,15 @@ class Cp0xService:
         return result
 
     def get_deal(self, slug: str) -> dict:
+        today = self._today()
         deals, result = self._deals()
         result.update(deal=None, benefit=None, race_cases=None)
         if "error" in result:
             return result
         for deal in deals:
             if deal.get("slug") == slug:
-                result["deal"] = deal
-                result["benefit"] = self._benefit(deal)
+                result["deal"] = {key: value for key, value in deal.items() if key != "benefit"}
+                result["benefit"] = self._benefit(deal, today)
                 result["race_cases"] = self._race_cases(deal, result["benefit"])
                 if result["race_cases"] is not None:
                     _merge_freshness(result, result["race_cases"]["freshness"])
@@ -284,6 +285,7 @@ class Cp0xService:
         return result
 
     def get_referral_code(self, venue: str) -> dict:
+        today = self._today()
         deals, result = self._deals()
         result.update(match=None, candidates=[], benefit=None)
         if "error" in result:
@@ -299,7 +301,7 @@ class Cp0xService:
         ]
         if len(matches) == 1:
             result["match"] = _compact_deal(matches[0])
-            result["benefit"] = self._benefit(matches[0])
+            result["benefit"] = self._benefit(matches[0], today)
             result["attribution"]["url"] = matches[0].get("page_url") or _HOME
         elif matches:
             result["candidates"] = [_pick(deal, ("slug", "title")) for deal in matches]
@@ -307,9 +309,9 @@ class Cp0xService:
             result["error"] = f"No venue matches: {venue}"
         return result
 
-    def _benefit(self, deal: dict) -> dict | None:
+    def _benefit(self, deal: dict, today) -> dict | None:
         record = self._benefits.get("venues", {}).get(deal.get("slug"))
-        return calculate_benefit(record, self._today()) if record is not None else None
+        return calculate_benefit(record, today) if record is not None else None
 
     def _race_cases(self, deal: dict, benefit: dict | None) -> dict | None:
         if benefit is None:
@@ -347,10 +349,11 @@ class Cp0xService:
 
     def compare_referral_benefits(self, category: str | None = None) -> dict:
         """Compare the cp0x code with each venue's own offer in API order for ties."""
+        today = self._today()
         deals, result = self._deals()
         items = []
         for deal in deals:
-            benefit = self._benefit(deal)
+            benefit = self._benefit(deal, today)
             if category is not None and (benefit is None or benefit.get("category") != category):
                 continue
             race_cases = self._race_cases(deal, benefit)
