@@ -40,11 +40,18 @@
    "cp0x": [
     {
      "kind": "fee_rebate",
-     "value": 37,
+     "value": 47,
      "unit": "%",
      "applies_to": "trading_fees_on_trades_without_a_qfex_builder_code",
-     "quote": "Signing up through the cp0x link gives you 47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027 (37% for accounts registered at other times)",
-     "source_url": "https://cp0x.com/deals/qfex"
+     "quote": "47% of your trading fees back, credited daily, for accounts registered from December 8, 2026 to January 7, 2027",
+     "source_url": "https://cp0x.com/deals/qfex",
+     "valid_from": "2026-12-08",
+     "valid_until": "2027-01-07",
+     "then": {
+      "value": 37,
+      "quote": "37% for accounts registered at other times",
+      "source_url": "https://cp0x.com/deals/qfex"
+     }
     }
    ],
    "original": {
@@ -66,7 +73,7 @@
     "| Taker fees (%) / Tier | Effective volume | Commodities | Indices | Single stocks |",
     "| Tier 5 | \\<2m\\$ | 0.05% | 0.05% | 0.10% |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
    "conditions": [
     {
@@ -180,7 +187,10 @@
      "unit": "%",
      "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
      "quote": "Sign up for Extended with the cp0x code CP0X to get a 10% discount on trading fees for your first $25 million in volume or 30 days, whichever comes first.",
-     "source_url": "https://cp0x.com/deals/extended"
+     "source_url": "https://cp0x.com/deals/extended",
+     "volume_cap_usd": 25000000,
+     "cap_quote": "Invited users receive a 10% discount on trading fees for their first $25M in trading volume or 30 days from signup, whichever comes first.",
+     "cap_source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates"
     }
    ],
    "original": {
@@ -192,7 +202,8 @@
       "unit": "%",
       "applies_to": "trading_fees_first_25M_USD_volume_or_30_days_from_signup",
       "quote": "Invited users receive a 10% discount on trading fees for their first $25M in trading volume or 30 days from signup, whichever comes first.",
-      "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates"
+      "source_url": "https://docs.extended.exchange/extended-resources/referrals-and-affiliates",
+      "volume_cap_usd": 25000000
      }
     ]
    },
@@ -202,7 +213,7 @@
     "| Tier | 30-day volume | Crypto perps taker | RWA perps taker | Spot taker | Maker (all markets) |",
     "| 1    | Under $5M     | 0.0350%            | 0.0150%         | 0.0550%    | 0.0000%             |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Tier 1 (<$5M 30-day volume, no XTEN stake) crypto perpetuals taker rate; RWA perpetuals start at 1.5 bps and spot at 5.5 bps.",
    "conditions": [
     {
@@ -350,7 +361,10 @@
      "unit": "%",
      "applies_to": "trading_fees_first_25M_USD_volume",
      "quote": "The code CP0X gives 4% off your fees for your first $25 million in volume.",
-     "source_url": "https://cp0x.com/deals/hyperliquid"
+     "source_url": "https://cp0x.com/deals/hyperliquid",
+     "volume_cap_usd": 25000000,
+     "cap_quote": "Using a referral code will give you a 4% discount on your fees for your first $25M in volume.",
+     "cap_source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals"
     }
    ],
    "original": {
@@ -362,7 +376,8 @@
       "unit": "%",
       "applies_to": "trading_fees_first_25M_USD_volume",
       "quote": "Using a referral code will give you a 4% discount on your fees for your first $25M in volume.",
-      "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals"
+      "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/referrals",
+      "volume_cap_usd": 25000000
      }
     ]
    },
@@ -372,7 +387,7 @@
     "| Tier | 14d weighted volume ($) | Taker     | Maker  | Taker   | Maker   | Taker    | Maker   | Taker   | Maker   | Taker   | Maker   | Taker   | Maker   | Taker   | Maker   |",
     "| 0    |                         | 0.045%    | 0.015% | 0.0270% | 0.0090% | 0.0315%  | 0.0105% | 0.0360% | 0.0120% | 0.0383% | 0.0128% | 0.0405% | 0.0135% | 0.0428% | 0.0143% |"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Base-tier perpetual taker rate before referral or staking discounts.",
    "conditions": [
     {
@@ -390,7 +405,10 @@
      "unit": "%",
      "applies_to": "paid_trading_fees_rebated_each_monday",
      "quote": "Lighter is a perpetuals exchange on Ethereum where standard accounts trade with zero fees, and Premium accounts get a 10% fee discount through the cp0x code.",
-     "source_url": "https://cp0x.com/deals/lighter"
+     "source_url": "https://cp0x.com/deals/lighter",
+     "volume_cap_usd": 100000000,
+     "cap_quote": "Referee discounts stop once the referee’s cumulative trading volume since the program started passes $100M",
+     "cap_source_url": "https://docs.lighter.xyz/programs/referral-program"
     }
    ],
    "original": {
@@ -402,7 +420,10 @@
       "unit": "%",
       "applies_to": "paid_trading_fees_rebated_each_monday",
       "quote": "a 10% discount on fees you pay, rebated every Monday.",
-      "source_url": "https://docs.lighter.xyz/programs/referral-program"
+      "source_url": "https://docs.lighter.xyz/programs/referral-program",
+      "volume_cap_usd": 100000000,
+      "cap_quote": "Referee discounts stop once the referee’s cumulative trading volume since the program started passes $100M",
+      "cap_source_url": "https://docs.lighter.xyz/programs/referral-program"
      }
     ]
    },
@@ -412,7 +433,7 @@
     "#### Standard Account (Default)",
     "* Fees: 0 maker / 0 taker on regular perpetual and spot orders; 1 bp on TWAP/advanced orders and RFQ"
    ],
-   "checked_at": "2026-12-11",
+   "checked_at": "2026-12-12",
    "fees_note": "Standard account, regular perpetual and spot orders; other account types differ.",
    "conditions": [
     {
