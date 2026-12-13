@@ -231,26 +231,64 @@ def _base_benefits(items: list[dict]) -> list[str]:
     return descriptions
 
 
+def _reward_columns(columns: list, prize: dict) -> dict:
+    """Map each supported reward column to its unit and pool."""
+    rewards = {key for key in columns if key in {"prize", "points"} or key.startswith("prize_")}
+    if "tiers" in prize:
+        # The two-pool source uses prize for points and prize_usdc for cash.
+        tiers = prize["tiers"]
+        if (rewards != {"prize", "prize_usdc"} or not isinstance(tiers, list) or len(tiers) != 2
+                or prize.get("currency") is not None or prize.get("pool") is not None):
+            return {}
+        pools = {tier["name"]: tier["pool"] for tier in tiers}
+        if set(pools) != {"points", "USDC"}:
+            return {}
+        return {"prize": ("points", pools["points"]), "prize_usdc": ("USDC", pools["USDC"])}
+    unit = prize.get("currency")
+    if rewards not in ({"prize"}, {"points"}) or not isinstance(unit, str) or not unit.strip():
+        return {}
+    return {next(iter(rewards)): (unit, prize.get("pool"))}
+
+
+def _ranked_entries(board: dict, ranked_by: str, rewards: dict) -> list:
+    columns = board["columns"]
+    entries = board.get("entries", [])
+    if "rank" not in columns or not entries or len(set(columns)) != len(columns):
+        return []
+    if any(not _number(pool) or pool < 0 for _, pool in rewards.values()):
+        return []
+    for entry in entries:
+        if not isinstance(entry, dict) or type(entry.get("rank")) is not int:
+            return []
+        if any(not _number(entry.get(key)) or entry[key] < 0 for key in (ranked_by, *rewards)):
+            return []
+        if any(key.startswith("prize_") and key not in rewards for key in entry):
+            return []
+        if ("eligible" in columns or "eligible" in entry) and type(entry.get("eligible")) is not bool:
+            return []
+    result = sorted(entries, key=lambda entry: entry["rank"])
+    if any(row["rank"] != expected for expected, row in enumerate(result, 1)):
+        return []
+    return result
+
+
 def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
     """Use the current first, tenth and last paid ranks as benefit examples."""
     ranked_by = next((column for column in board.get("columns", [])
                       if column in {"volume", "fees"}), None)
-    prize_column = next((column for column in ("prize", "points")
-                         if column in board.get("columns", [])), None)
-    entries = sorted(
-        (entry for entry in board.get("entries", []) if _number(entry.get("rank"))),
-        key=lambda entry: entry["rank"],
-    )
-    if ranked_by is None or not entries:
-        return None
     race = board.get("race") or {}
     prize = race.get("prize") or {}
+    rewards = _reward_columns(board.get("columns", []), prize)
+    if not ranked_by or not rewards:
+        return None
+    entries = _ranked_entries(board, ranked_by, rewards)
+    if not entries:
+        return None
     selected = [
         ("first", entries[0]),
         ("top10", next((entry for entry in entries if entry["rank"] == 10), entries[-1])),
     ]
-    paid = [entry for entry in entries
-            if _number(entry.get(prize_column)) and entry[prize_column] != 0]
+    paid = [entry for entry in entries if any(entry[key] > 0 for key in rewards)]
     if paid:
         selected.append(("last_paid", paid[-1]))
     fee_items = [item for item in benefit.get("cp0x", [])
@@ -286,10 +324,12 @@ def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
                     cap = item["volume_cap_usd"]
                     part = min(part, cap * taker_bps / 10000 * value / 100)
                 saving += part
-        race_prize = entry.get(prize_column)
+        components = {unit: entry[key] for key, (unit, _) in rewards.items()}
+        race_prize = next(iter(components.values())) if len(components) == 1 else None
         cases.append({
             "case": name, "rank": entry["rank"], ranked_by: amount,
-            "race_prize": race_prize, "base_saving_usd": saving,
+            "race_prize": race_prize, "prize_components": components,
+            "eligible": entry.get("eligible"), "base_saving_usd": saving,
             "total_usd": (
                 saving + race_prize
                 if saving is not None and prize.get("currency") == "USD" and _number(race_prize)
@@ -301,6 +341,7 @@ def calculate_race_cases(benefit: dict, board: dict) -> dict | None:
             "code": race.get("code"), "title": race.get("title"), "ranked_by": ranked_by,
             "ends_at": race.get("end_at"),
             "prize_currency": prize.get("currency"), "prize_pool": prize.get("pool"),
+            "prize_pools": {unit: value for unit, value in rewards.values()},
             "leaderboard_updated": race.get("last_update"),
         },
         "cases": cases,

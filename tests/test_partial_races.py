@@ -11,10 +11,10 @@ from cp0x_mcp.upstream import Fetcher
 from tests.conftest import load
 
 
-def build(failures=(), reverse=False, change=None, inactive=False):
+def build(failures=(), reverse=False, change=None, inactive=False, codes=("a","b")):
     deal = next(d for d in load("deals.json")["deals"] if d["slug"] == "risex")
     first = next(r for r in deal["races"] if r["status"] == "active")
-    deal["races"] = [] if inactive else [dict(first, code=name) for name in ("a", "b")]
+    deal["races"] = [] if inactive else [dict(first, code=name) for name in codes]
     if reverse:
         deal["races"].reverse()
 
@@ -95,3 +95,83 @@ def test_incomparable_prizes_do_not_produce_a_recommendation():
     assert out["status"] == "complete"
     assert out["selected_code"] is None
     assert out["selection_reason"] == "incomparable_prizes"
+
+
+def test_independent_prize_components_and_eligibility():
+    def dual(board):
+        board["columns"] = ["rank", "wallet", "volume", "prize", "prize_usdc", "eligible"]
+        board["race"]["prize"] = {"tiers": [{"name": "points", "pool": 500}, {"name": "USDC", "pool": 5000}]}
+        board["entries"] = [
+            {"rank": 1, "volume": 1864225862.960502, "prize": 175, "prize_usdc": 1750, "eligible": True},
+            {"rank": 2, "volume": 15, "prize": 0, "prize_usdc": 1, "eligible": True},
+            {"rank": 3, "volume": 0, "prize": 0, "prize_usdc": 0, "eligible": False},
+        ]
+
+    svc = build(change=dual, codes=("dual",))
+    for result in [svc.get_deal("risex"), svc.compare_referral_benefits()["deals"][0]]:
+        coverage = result["race_coverage"]
+        assert coverage["status"] == "complete"
+        cases = {c["case"]: c for c in result["race_cases"]["cases"]}
+        first = cases["first"]
+        assert first["prize_components"] == {"points": 175, "USDC": 1750}
+        assert first["race_prize"] is None and first["total_usd"] is None
+        assert result["race_cases"]["race"]["prize_pools"] == {"points": 500, "USDC": 5000}
+        assert cases["last_paid"]["rank"] == 2
+        item = coverage["items"][0]
+        assert item["eligibility"]["applicable"] is None
+        assert item["eligibility"]["examples"] == {"first": True, "top10": False, "last_paid": True}
+        assert "conditions" not in item["eligibility"]
+        assert item["referral_conditions"] == result["benefit"].get("conditions")
+
+
+@pytest.mark.parametrize("invalid", [
+    "only_rank", "no_rank", "duplicate_rank", "rank_gap", "boolean", "missing_prize",
+    "infinite", "negative", "missing_tier", "extra_reward", "pool", "eligible", "missing_unit",
+])
+def test_invalid_race_data_cannot_be_selected_even_on_its_own(invalid):
+    def change(board):
+        if board["race"]["code"] != "b":
+            return
+        row = board["entries"][0]
+        if invalid == "only_rank":
+            board["entries"] = [{"rank": 1}]
+        elif invalid == "no_rank":
+            del row["rank"]
+        elif invalid == "duplicate_rank":
+            row["rank"] = 2
+        elif invalid == "rank_gap":
+            board["entries"].pop(8)
+        elif invalid == "boolean":
+            row["volume"] = False
+        elif invalid == "missing_prize":
+            del row["prize"]
+        elif invalid == "infinite":
+            row["prize"] = float("inf")
+        elif invalid == "negative":
+            row["volume"] = -1
+        elif invalid == "missing_tier":
+            board["race"]["prize"] = {"tiers": [{"name": "points", "pool": 500}, {"name": "BTC", "pool": 1}]}
+        elif invalid == "extra_reward":
+            board["columns"].append("prize_usdc")
+        elif invalid == "pool":
+            board["race"]["prize"]["pool"] = None
+        elif invalid == "eligible":
+            board["columns"].append("eligible")
+            row["eligible"] = "false"
+        else:
+            del board["race"]["prize"]["currency"]
+    for codes in [("a", "b"), ("b",)]:
+        result = build(change=change, codes=codes).get_deal("risex")
+        coverage = result["race_coverage"]
+        assert coverage["status"] == ("partial" if len(codes) == 2 else "unavailable")
+        assert coverage["selected_code"] is None
+        assert coverage["items"][-1]["reason"]
+        if len(codes) == 2:
+            assert coverage["items"][0]["examples"]
+
+
+def test_one_ambiguous_record_per_code():
+    coverage = build(codes=("b", "a", "b")).get_deal("risex")["race_coverage"]
+    assert [r["code"] for r in coverage["items"]] == ["a", "b"]
+    assert coverage["items"][1]["reason"] == "duplicate_race_code"
+    assert coverage["items"][0]["eligibility"]["examples"]["first"] is None

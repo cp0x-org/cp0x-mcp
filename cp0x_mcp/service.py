@@ -4,7 +4,7 @@ import csv
 import json
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import datetime, timezone
 from io import StringIO
@@ -380,18 +380,24 @@ class Cp0xService:
     def _race_coverage(self, deal, benefit, envelope, deals_stale):
         active = [r for r in deal.get("races", []) if isinstance(r, dict) and r.get("status") == "active"]
         active.sort(key=lambda r: str(r.get("code", "")))
+        counts = Counter(r["code"] for r in active if isinstance(r.get("code"), str))
+        seen = set()
         items = []
         for race in active:
             code = race.get("code")
+            if isinstance(code, str):
+                if code in seen:
+                    continue
+                seen.add(code)
             item = {
                 **_pick(race, _RACE_FIELDS),
                 "examples": None, "reason": None, "freshness": None,
                 "leaderboard_updated": None,
                 "eligibility": {
-                    "regions": race.get("regions", deal.get("regions")),
-                    "conditions": (benefit or {}).get("conditions"),
-                    "applicable": None,
+                    "regions": race.get("regions"), "examples": {}, "applicable": None,
                 },
+                "referral_conditions": (benefit or {}).get("conditions"),
+                "referral_regions": deal.get("regions"),
             }
             items.append(item)
             if benefit is None:
@@ -402,7 +408,7 @@ class Cp0xService:
             except (KeyError, ValueError):
                 item["reason"] = "invalid_race_code"
                 continue
-            if sum(r.get("code") == code for r in active) != 1:
+            if counts[code] != 1:
                 item["reason"] = "duplicate_race_code"
                 continue
             data, metadata = self._read([(url, sources.TTL_RACES_S)], deal.get("page_url") or _HOME)
@@ -435,6 +441,7 @@ class Cp0xService:
                 continue
             cases["freshness"] = item["freshness"]
             item["examples"] = cases
+            item["eligibility"]["examples"] = {case["case"]: case["eligible"] for case in cases["cases"]}
 
         available = [row for row in items if row["examples"] is not None]
         if not items:
