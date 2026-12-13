@@ -231,9 +231,13 @@ def _base_benefits(items: list[dict]) -> list[str]:
     return descriptions
 
 
+def _is_reward(key: str) -> bool:
+    return key in {"prize", "points"} or key.startswith("prize_")
+
+
 def _reward_columns(columns: list, prize: dict) -> dict:
     """Map each supported reward column to its unit and pool."""
-    rewards = {key for key in columns if key in {"prize", "points"} or key.startswith("prize_")}
+    rewards = {key for key in columns if _is_reward(key)}
     if "tiers" in prize:
         # The two-pool source uses prize for points and prize_usdc for cash.
         tiers = prize["tiers"]
@@ -262,9 +266,9 @@ def _ranked_entries(board: dict, ranked_by: str, rewards: dict) -> list:
             return []
         if any(not _number(entry.get(key)) or entry[key] < 0 for key in (ranked_by, *rewards)):
             return []
-        if any(key.startswith("prize_") and key not in rewards for key in entry):
+        if any(_is_reward(key) and key not in rewards for key in entry):
             return []
-        if ("eligible" in columns or "eligible" in entry) and type(entry.get("eligible")) is not bool:
+        if "eligible" in entry and entry["eligible"] is not None and type(entry["eligible"]) is not bool:
             return []
     result = sorted(entries, key=lambda entry: entry["rank"])
     if any(row["rank"] != expected for expected, row in enumerate(result, 1)):

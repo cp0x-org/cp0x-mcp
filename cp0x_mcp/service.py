@@ -4,7 +4,7 @@ import csv
 import json
 import math
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from copy import deepcopy
 from datetime import datetime, timezone
 from io import StringIO
@@ -380,15 +380,20 @@ class Cp0xService:
     def _race_coverage(self, deal, benefit, envelope, deals_stale):
         active = [r for r in deal.get("races", []) if isinstance(r, dict) and r.get("status") == "active"]
         active.sort(key=lambda r: str(r.get("code", "")))
-        counts = Counter(r["code"] for r in active if isinstance(r.get("code"), str))
-        seen = set()
+        grouped = defaultdict(list)
+        for index, record in enumerate(active):
+            code = record.get("code")
+            grouped[code if isinstance(code, str) else index].append(record)
         items = []
-        for race in active:
+        for records in grouped.values():
+            race = records[0]
             code = race.get("code")
-            if isinstance(code, str):
-                if code in seen:
-                    continue
-                seen.add(code)
+            if len(records) > 1:
+                race = {
+                    key: race.get(key)
+                    for key in (*_RACE_FIELDS, "regions")
+                    if all(other.get(key) == race.get(key) for other in records[1:])
+                }
             item = {
                 **_pick(race, _RACE_FIELDS),
                 "examples": None, "reason": None, "freshness": None,
@@ -408,7 +413,7 @@ class Cp0xService:
             except (KeyError, ValueError):
                 item["reason"] = "invalid_race_code"
                 continue
-            if counts[code] != 1:
+            if len(records) != 1:
                 item["reason"] = "duplicate_race_code"
                 continue
             data, metadata = self._read([(url, sources.TTL_RACES_S)], deal.get("page_url") or _HOME)

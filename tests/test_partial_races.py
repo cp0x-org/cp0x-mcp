@@ -11,10 +11,13 @@ from cp0x_mcp.upstream import Fetcher
 from tests.conftest import load
 
 
-def build(failures=(), reverse=False, change=None, inactive=False, codes=("a","b")):
+def build(failures=(), reverse=False, change=None, inactive=False, codes=("a","b"), metadata=None):
     deal = next(d for d in load("deals.json")["deals"] if d["slug"] == "risex")
     first = next(r for r in deal["races"] if r["status"] == "active")
     deal["races"] = [] if inactive else [dict(first, code=name) for name in codes]
+    if metadata:
+        for race, details in zip(deal["races"], metadata, strict=True):
+            race.update(details)
     if reverse:
         deal["races"].reverse()
 
@@ -175,3 +178,40 @@ def test_one_ambiguous_record_per_code():
     assert [r["code"] for r in coverage["items"]] == ["a", "b"]
     assert coverage["items"][1]["reason"] == "duplicate_race_code"
     assert coverage["items"][0]["eligibility"]["examples"]["first"] is None
+
+
+@pytest.mark.parametrize("field", ["points", "prize", "prize_usdc"])
+def test_undeclared_rewards_cannot_disappear(field):
+    def extra(board):
+        if board["race"]["code"]!="a":
+            return
+        if field=="prize":
+            board["columns"]=["rank","wallet","volume","points"]
+            for row in board["entries"]:
+                row["points"]=row.pop("prize")
+        board["entries"][-1][field]=500
+    result=build(change=extra).get_deal("risex")["race_coverage"]
+    assert result["status"]=="partial"
+    assert result["items"][0]["examples"] is None and result["items"][1]["examples"]
+
+
+def test_only_the_missing_entry_has_unknown_eligibility():
+    def flags(board):
+        board["columns"].append("eligible")
+        board["entries"][0]["eligible"]=True
+        board["entries"][1]["eligible"]=False
+    result=build(change=flags).get_deal("risex")["race_coverage"]
+    assert result["status"]=="complete"
+    cases=result["items"][0]["eligibility"]["examples"]
+    assert cases["first"] is True and cases["top10"] is None
+
+
+def test_conflicting_duplicate_metadata_is_not_published():
+    data=[{"title":"old","regions":["EU"],"end_at":"2026-10-27"},
+          {"title":"new","regions":["US"],"end_at":"2026-10-28"}]
+    items=[build(codes=("a","a"),metadata=data,reverse=rev).get_deal("risex")["race_coverage"]["items"]
+           for rev in [False,True]]
+    assert items[0]==items[1]
+    item,=items[0]
+    assert item["code"]=="a" and item["reason"]=="duplicate_race_code"
+    assert item["title"] is None and item["end_at"] is None and item["eligibility"]["regions"] is None
