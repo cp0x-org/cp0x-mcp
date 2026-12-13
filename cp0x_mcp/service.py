@@ -1,9 +1,13 @@
 """Plain JSON-compatible results for the cp0x data tools."""
 
+import csv
+import json
 import math
 import re
+from collections import defaultdict
 from copy import deepcopy
 from datetime import datetime, timezone
+from io import StringIO
 from typing import Any, Literal
 
 from . import sources
@@ -93,6 +97,67 @@ def _country_layers(interface: dict, country: str) -> tuple[list[str], list[str]
 def _country_status(interface: dict, layers: list[str], close_only: list[str], regions: dict[str, str]) -> str | None:
     layer = next(iter(layers or close_only or regions.values()), None)
     return interface[layer].get("s") if layer is not None else None
+
+
+_INTERFACE_FIELDS = (
+    "id", "name", "url", "category", "version", "family", "networks", "lifecycle", "lifecycle_note",
+)
+_EXPORT_FIELDS = (*_INTERFACE_FIELDS, "country", "historical", "scope", "feature_scope",
+                  "declared_layers", "declared_status", "close_only_layers", "regions", "observed_block",
+                  "data_version", "observed_at", "observed_block_at", "fetched_at", "stale")
+
+
+def _last_observation(probes) -> str | None:
+    timestamps = []
+    for probe in probes:
+        raw = probe.get("at")
+        if not isinstance(raw, str):
+            continue
+        try:
+            at = datetime.fromisoformat(raw.removesuffix("Z") + "+00:00" if raw.endswith("Z") else raw)
+            if at.tzinfo is not None:
+                timestamps.append(at.astimezone(timezone.utc))
+        except (OverflowError, ValueError):
+            continue
+    return max(timestamps).isoformat().replace("+00:00", "Z") if timestamps else None
+
+
+def _interface_row(interface, country, probes, result):
+    layers, closing, regions = _country_layers(interface, country) if country else ([], [], {})
+    blocked = [probe for probe in probes if _blocked(probe)]
+    scope = ("national" if layers else "close_only" if closing else "regional" if regions
+             else "observed" if blocked and country else None)
+    return {
+        **_pick(interface, _INTERFACE_FIELDS),
+        "country": country,
+        "historical": interface.get("lifecycle") == "defunct",
+        "scope": scope,
+        "feature_scope": (interface.get("geo_feature") or {}).get("scope"),
+        "declared_layers": layers,
+        "declared_status": _country_status(interface, layers, closing, regions),
+        "close_only_layers": closing,
+        "regions": list(regions),
+        "observed_block": bool(blocked),
+        "observed_at": _last_observation(probes),
+        "observed_block_at": _last_observation(blocked),
+        **_pick(result, ("data_version", "fetched_at", "stale")),
+    }
+
+
+def _interfaces_csv(rows):
+    def cell(value):
+        if isinstance(value, (dict, list, bool)):
+            return json.dumps(value, ensure_ascii=False)
+        if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+            return "'" + value
+        return value
+
+    output = StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=_EXPORT_FIELDS)
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({k: cell(v) for k, v in row.items()})
+    return output.getvalue()
 
 
 class Cp0xService:
@@ -268,16 +333,15 @@ class Cp0xService:
     def get_deal(self, slug: str) -> dict:
         today = self._today()
         deals, result = self._deals()
-        result.update(deal=None, benefit=None, race_cases=None)
+        result.update(deal=None, benefit=None, race_cases=None, race_coverage=None)
         if "error" in result:
             return result
         for deal in deals:
             if deal.get("slug") == slug:
                 result["deal"] = {key: value for key, value in deal.items() if key != "benefit"}
                 result["benefit"] = self._benefit(deal, today)
-                result["race_cases"] = self._race_cases(deal, result["benefit"])
-                if result["race_cases"] is not None:
-                    _merge_freshness(result, result["race_cases"]["freshness"])
+                result["race_coverage"], result["race_cases"] = self._race_coverage(
+                    deal, result["benefit"], result, result["stale"])
                 result["attribution"]["url"] = deal.get("page_url") or _HOME
                 return result
         result["error"] = f"Unknown deal slug: {slug}"
@@ -313,55 +377,113 @@ class Cp0xService:
         record = self._benefits.get("venues", {}).get(deal.get("slug"))
         return calculate_benefit(record, today) if record is not None else None
 
-    def _race_cases(self, deal: dict, benefit: dict | None) -> dict | None:
-        if benefit is None:
-            return None
-        boards = []
-        for race in deal.get("races", []):
-            if race.get("status") != "active":
+    def _race_coverage(self, deal, benefit, envelope, deals_stale):
+        active = [r for r in deal.get("races", []) if isinstance(r, dict) and r.get("status") == "active"]
+        active.sort(key=lambda r: str(r.get("code", "")))
+        items = []
+        for race in active:
+            code = race.get("code")
+            item = {
+                **_pick(race, _RACE_FIELDS),
+                "examples": None, "reason": None, "freshness": None,
+                "leaderboard_updated": None,
+                "eligibility": {
+                    "regions": race.get("regions", deal.get("regions")),
+                    "conditions": (benefit or {}).get("conditions"),
+                    "applicable": None,
+                },
+            }
+            items.append(item)
+            if benefit is None:
+                item["reason"] = "no_benefit_terms"
                 continue
             try:
-                url = sources.race_url(deal["slug"], race["code"])
+                url = sources.race_url(deal["slug"], code)
             except (KeyError, ValueError):
-                return None
+                item["reason"] = "invalid_race_code"
+                continue
+            if sum(r.get("code") == code for r in active) != 1:
+                item["reason"] = "duplicate_race_code"
+                continue
             data, metadata = self._read([(url, sources.TTL_RACES_S)], deal.get("page_url") or _HOME)
+            item["freshness"] = _pick(metadata, ("stale", "fetched_at", "age_s", "stale_since"))
+            _merge_freshness(envelope, item["freshness"])
             if "error" in metadata:
-                return None
-            boards.append((data[0], metadata))
-        if not boards:
-            return None
-        selected, selected_metadata = boards[0]
-        largest_pool = None
-        for board, metadata in boards:
-            prize = (board.get("race") or {}).get("prize") or {}
-            pool = prize.get("pool")
-            if (prize.get("currency") == "USD" and isinstance(pool, (int, float))
-                    and not isinstance(pool, bool) and math.isfinite(pool)
-                    and (largest_pool is None or pool > largest_pool)):
-                selected, largest_pool = board, pool
-                selected_metadata = metadata
-        result = calculate_race_cases(benefit, selected)
-        if result is not None:
-            result["freshness"] = _pick(
-                selected_metadata, ("stale", "fetched_at", "age_s", "stale_since"),
-            )
-        return result
+                item.update(reason="leaderboard_unavailable", retry_after_s=metadata.get("retry_after_s"))
+                continue
+            board = data[0]
+            if not isinstance(board, dict) or not isinstance(board.get("race"), dict):
+                item["reason"] = "invalid_leaderboard"
+                continue
+            header = board["race"]
+            if header.get("code") != code or header.get("deal_slug", deal["slug"]) != deal["slug"]:
+                item["reason"] = "leaderboard_mismatch"
+                continue
+            item["leaderboard_updated"] = header.get("last_update")
+            for field in ("start_at", "end_at"):
+                item[field] = header.get(field) or item[field]
+            if not isinstance(board.get("entries"), list) or not isinstance(board.get("columns"), list):
+                item["reason"] = "invalid_leaderboard"
+                continue
+            try:
+                cases = calculate_race_cases(benefit, board)
+            except (AttributeError, KeyError, ValueError, TypeError, ArithmeticError):
+                item["reason"] = "invalid_leaderboard"
+                continue
+            if cases is None:
+                item["reason"] = "empty_leaderboard" if not board["entries"] else "unsupported_leaderboard"
+                continue
+            cases["freshness"] = item["freshness"]
+            item["examples"] = cases
+
+        available = [row for row in items if row["examples"] is not None]
+        if not items:
+            status = "none"
+        elif benefit is None:
+            status = "no_terms"
+        elif len(available) == len(items):
+            status = "complete"
+        else:
+            status = "partial" if available else "unavailable"
+        result = {"items": items, "status": status, "selected_code": None, "selection_reason": status}
+        selected = None
+        if status == "complete":
+            if deals_stale or any(row["freshness"]["stale"] for row in items):
+                result["selection_reason"] = "stale"
+            elif len(available) == 1:
+                selected = available[0]
+                result["selection_reason"] = "only_race"
+            else:
+                def comparable(row):
+                    info = row["examples"]["race"]
+                    pool = info.get("prize_pool")
+                    return (info.get("prize_currency") == "USD" and type(pool) in (float, int)
+                            and math.isfinite(pool) and pool >= 0)
+                if all(map(comparable, available)):
+                    selected = max(available, key=lambda row: row["examples"]["race"]["prize_pool"])
+                    result["selection_reason"] = "largest_usd_pool"
+                else:
+                    result["selection_reason"] = "incomparable_prizes"
+        if selected is not None:
+            result["selected_code"] = selected["code"]
+        # A lone cached example remains readable, labelled with its original freshness.
+        example = selected or (available[0] if len(items) == len(available) == 1 else None)
+        return result, example["examples"] if example else None
 
     def compare_referral_benefits(self, category: str | None = None) -> dict:
         """Compare the cp0x code with each venue's own offer in API order for ties."""
         today = self._today()
         deals, result = self._deals()
         items = []
+        deals_stale = result["stale"]
         for deal in deals:
             benefit = self._benefit(deal, today)
             if category is not None and (benefit is None or benefit.get("category") != category):
                 continue
-            race_cases = self._race_cases(deal, benefit)
-            if race_cases is not None:
-                _merge_freshness(result, race_cases["freshness"])
+            coverage, race_cases = self._race_coverage(deal, benefit, result, deals_stale)
             items.append({
                 **_compact_deal(deal), "benefit": benefit,
-                "race_cases": race_cases,
+                "race_cases": race_cases, "race_coverage": coverage,
             })
 
         def order(item):
@@ -442,29 +564,31 @@ class Cp0xService:
         ), None)
         if interface is None:
             result["candidates"] = [
-                _pick(item, ("id", "name")) for item in interfaces
+                _pick(item, ("id", "name", "lifecycle", "version")) for item in interfaces
                 if any(needle in item.get(key, "").casefold() for key in ("id", "name"))
             ]
             result["error"] = f"No exact interface match: {protocol}"
             return result
-        result["interface"] = _pick(interface, ("id", "name", "url", "category"))
         result["declared"] = _pick(interface, _DECLARED_FIELDS)
         result["declared"].update({
             key: value for key, value in interface.items()
             if isinstance(value, dict) and "s" in value
         })
+        probes = [
+            probe for probe in observations.get("observations", [])
+            if probe.get("interface_id") == interface.get("id")
+            and (country is None or probe.get("country") == country)
+        ]
+        row = _interface_row(interface, country, probes, result)
+        result["interface"] = row
         if country is not None:
-            layers, close_only, regions = _country_layers(interface, country)
             result["country_match"] = {
-                "national": bool(layers), "close_only": bool(close_only), "regions": list(regions),
-                "status": _country_status(interface, layers, close_only, regions),
+                "national": bool(row["declared_layers"]), "close_only": bool(row["close_only_layers"]),
+                "regions": row["regions"], "status": row["declared_status"],
             }
         result["alternatives"] = interface.get("alternatives", [])
         result["observed"] = [
-            {**_pick(probe, _PROBE_FIELDS), "blocked": _blocked(probe)}
-            for probe in observations.get("observations", [])
-            if probe.get("interface_id") == interface.get("id")
-            and (country is None or probe.get("country") == country)
+            {**_pick(probe, _PROBE_FIELDS), "blocked": _blocked(probe)} for probe in probes
         ]
         if not result["observed"]:
             location = f" from {country}" if country is not None else ""
@@ -473,7 +597,9 @@ class Cp0xService:
             )
         return result
 
-    def list_restricted_interfaces(self, country: str) -> dict:
+    def list_restricted_interfaces(
+        self, country: str, *, include_defunct: bool = False, include_csv: bool = False
+    ) -> dict:
         try:
             country = _country_code(country)
         except ValueError as exc:
@@ -485,27 +611,18 @@ class Cp0xService:
         if "error" in result:
             return result
         catalog, observations = data
-        blocked_ids = {
-            probe.get("interface_id")
-            for probe in observations.get("observations", [])
-            if probe.get("country") == country and _blocked(probe)
-        }
+        result["data_version"] = catalog.get("meta", {}).get("generated")
+        result["include_defunct"] = include_defunct
+        by_interface = defaultdict(list)
+        for probe in observations.get("observations", []):
+            if probe.get("country") == country:
+                by_interface[probe.get("interface_id")].append(probe)
         for interface in catalog.get("interfaces", []):
-            layers, close_only, regions = _country_layers(interface, country)
-            observed_block = interface.get("id") in blocked_ids
-            if layers or close_only or regions or observed_block:
-                result["interfaces"].append({
-                    **_pick(interface, ("id", "name", "url")),
-                    "declared_layers": layers,
-                    "declared_status": _country_status(interface, layers, close_only, regions),
-                    "close_only_layers": close_only,
-                    "regions": list(regions),
-                    "observed_block": observed_block,
-                    "scope": (
-                        "national" if layers else "close_only" if close_only
-                        else "regional" if regions else "observed"
-                    ),
-                })
+            row = _interface_row(interface, country, by_interface[interface.get("id")], result)
+            if row["scope"] and (include_defunct or not row["historical"]):
+                result["interfaces"].append(row)
+        if include_csv:
+            result["csv"] = _interfaces_csv(result["interfaces"])
         return result
 
     def list_x402_facilitators(self) -> dict:

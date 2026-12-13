@@ -131,7 +131,7 @@ def build_server(service: Cp0xService, usage: UsageCounter | None = None) -> MCP
         annotations=_annotations("Compare referral benefits"),
         description=(
             "Compare the benefit the cp0x referral gives over each venue's own referral offer, "
-            "with example volumes from live cp0x races. Use this when the user wants to know "
+            "with examples and coverage for each active race. Use this when the user wants to know "
             "what a cp0x referral code adds on a venue or across a category of venues."
         ),
     )
@@ -180,7 +180,7 @@ def build_server(service: Cp0xService, usage: UsageCounter | None = None) -> MCP
         title="Check interface restrictions",
         annotations=_annotations("Check interface restrictions"),
         description=(
-            "Read declared and observed geo-restrictions for a DeFi interface. "
+            "Read restrictions, lifecycle and evidence dates for a DeFi interface, including closed entries. "
             "Use this when checking a protocol's interface restrictions, optionally for a country."
         ),
     )
@@ -204,7 +204,7 @@ def build_server(service: Cp0xService, usage: UsageCounter | None = None) -> MCP
         title="List restricted interfaces",
         annotations=_annotations("List restricted interfaces"),
         description=(
-            "List DeFi interfaces with declared or observed restrictions in a country. "
+            "List restricted DeFi interfaces by country with lifecycle and evidence dates. "
             "Use this when identifying which interfaces the cp0x monitor reports as restricted there."
         ),
     )
@@ -213,8 +213,12 @@ def build_server(service: Cp0xService, usage: UsageCounter | None = None) -> MCP
             str,
             Field(description="ISO-3166 alpha-2 country code.", max_length=2, pattern="^[A-Za-z]{2}$"),
         ],
+        include_defunct: Annotated[bool, Field(description="Include closed interfaces as historical records.")] = False,
+        include_csv: Annotated[bool, Field(description="Also return the selected records as CSV.")] = False,
     ) -> dict:
-        return service.list_restricted_interfaces(country=country)
+        return service.list_restricted_interfaces(
+            country=country, include_defunct=include_defunct, include_csv=include_csv,
+        )
 
     @server.tool(
         title="List x402 facilitators",
