@@ -73,7 +73,7 @@
     "| Taker fees (%) / Tier | Effective volume | Commodities | Indices | Single stocks |",
     "| Tier 5 | \\<2m\\$ | 0.05% | 0.05% | 0.10% |"
    ],
-   "checked_at": "2026-12-13",
+   "checked_at": "2026-12-14",
    "fees_note": "Starting-tier taker rate for commodities and indices; single stocks start at 10 bps. The rebates and the savings example apply only to trades without a QFEX builder code.",
    "conditions": [
     {
