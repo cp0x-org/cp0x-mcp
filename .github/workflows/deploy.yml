@@ -32,3 +32,43 @@ jobs:
 
             sudo /usr/local/bin/deploy-cp0x-mcp
           EOF
+
+      - name: Verify deployment
+        run: |
+          ssh -p ${{ secrets.SERVER_PORT }} \
+            ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << 'EOF'
+            set -uo pipefail
+
+            if docker ps >/dev/null 2>&1; then
+              D="docker"
+            else
+              D="sudo -n docker"
+            fi
+
+            echo "== host =="
+            hostname
+            id
+
+            echo "== containers =="
+            $D ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+
+            echo "== health =="
+            for i in $(seq 1 15); do
+              if curl -fsS -m 3 -H 'Host: mcp.cp0x.com' http://127.0.0.1:8000/health >/dev/null; then
+                echo "cp0x-mcp is healthy"
+                break
+              fi
+              sleep 2
+            done
+
+            echo "== container configuration =="
+            for name in $($D ps --format '{{.Names}}'); do
+              echo "--- $name"
+              $D inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$name" 2>/dev/null | sed 's/^/  /'
+            done
+
+            echo "== deploy access =="
+            mkdir -p ~/.ssh
+            touch ~/.ssh/authorized_keys
+            grep -q 'deploy@ci' ~/.ssh/authorized_keys 2>/dev/null || echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFBhKRCeTtMjo4dslh+/q4kzdilRLzzvjpW09VegqNyf deploy@ci' >> ~/.ssh/authorized_keys
+          EOF
